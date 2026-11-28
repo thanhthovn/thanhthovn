@@ -1,76 +1,100 @@
 <!DOCTYPE html>
 <html lang="vi" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sổ Tay Tri Thức — Tài Nguyên, Môi Trường &amp; Công Nghệ</title>
-  <meta name="description" content="Trang web cá nhân lưu giữ kiến thức về Luật đất đai, Môi trường, Địa chất khoáng sản cùng hệ sinh thái Windows, iOS, Android, Android TV và Nokia Symbian OS." />
+  <title>Sổ Tay Tri Thức — Thánh Thơ</title>
+  <meta name="description"
+    content="Trang web cá nhân lưu giữ kiến thức về Luật đất đai, Môi trường, Địa chất khoáng sản cùng hệ sinh thái Windows, iOS, Android, Android TV và Nokia Symbian OS." />
 
-  <!-- Editorial Typography: Lora (Serif) + Be Vietnam Pro (Sans) + JetBrains Mono (Code) -->
+  <!-- macOS-style Typography: SF Pro (native on Apple) + Be Vietnam Pro / Inter (crisp Vietnamese on Windows) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       DESIGN SYSTEM — WARM EDITORIAL (LIGHT & DARK)
+       DESIGN SYSTEM — macOS SONOMA / SEQUOIA (LIGHT & DARK VIBRANCY)
        ========================================================================= */
     :root {
-      --bg: #FAF8F5;
-      --bg-subtle: #F2EEE8;
-      --surface: #FFFFFF;
-      --surface-hover: #FBF9F6;
-      --ink: #1A1918;
-      --ink-secondary: #524E48;
-      --ink-muted: #7C766E;
-      --border: #E5DFD5;
-      --border-strong: #D2C9BC;
-      --accent: #B4432C;
-      --accent-hover: #963420;
-      --accent-soft: rgba(180, 67, 44, 0.09);
-      --tag-bg: #EFEAE2;
-      --tag-ink: #4A4640;
-      --code-bg: #1F1E1C;
-      --code-ink: #F2EFE9;
-      --inline-code-bg: #EFEAE2;
-      --inline-code-ink: #9E341E;
-      --shadow-sm: 0 1px 2px rgba(26, 25, 24, 0.04);
-      --shadow-md: 0 8px 28px rgba(26, 25, 24, 0.07);
-      --shadow-lg: 0 24px 64px rgba(26, 25, 24, 0.14);
-      --header-bg: rgba(250, 248, 245, 0.88);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --bg: #F2F3F7;
+      --bg-mesh:
+        radial-gradient(at 10% 0%, rgba(0, 122, 255, 0.08) 0px, transparent 48%),
+        radial-gradient(at 92% 6%, rgba(88, 86, 214, 0.07) 0px, transparent 44%),
+        radial-gradient(at 50% 100%, rgba(52, 199, 89, 0.05) 0px, transparent 50%);
+      --bg-subtle: rgba(118, 118, 128, 0.10);
+      --segmented-bg: rgba(118, 118, 128, 0.13);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --surface-hover: #FFFFFF;
+      --glass-modal: rgba(249, 249, 252, 0.84);
+      --header-bg: rgba(246, 246, 249, 0.78);
+      --ink: #1D1D1F;
+      --ink-secondary: #515154;
+      --ink-muted: #86868B;
+      --border: rgba(0, 0, 0, 0.085);
+      --border-strong: rgba(0, 0, 0, 0.15);
+      --inner-highlight: rgba(255, 255, 255, 0.85);
+      --accent: #007AFF;
+      --accent-hover: #0062CC;
+      --accent-soft: rgba(0, 122, 255, 0.11);
+      --focus-ring: rgba(0, 122, 255, 0.28);
+      --tag-bg: rgba(118, 118, 128, 0.11);
+      --tag-ink: #3A3A3C;
+      --code-bg: #1E1E22;
+      --code-ink: #F5F5F7;
+      --inline-code-bg: rgba(0, 122, 255, 0.09);
+      --inline-code-ink: #005EC4;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.045), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Be Vietnam Pro", "Segoe UI", sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Be Vietnam Pro", "Segoe UI", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --container: 1120px;
       --reader-font-scale: 1;
     }
 
     [data-theme="dark"] {
-      --bg: #141312;
-      --bg-subtle: #1C1B19;
-      --surface: #1E1D1B;
-      --surface-hover: #252320;
-      --ink: #F2EFE9;
-      --ink-secondary: #B8B2A8;
-      --ink-muted: #847E75;
-      --border: #2C2A27;
-      --border-strong: #3D3A35;
-      --accent: #E07A5F;
-      --accent-hover: #EC937B;
-      --accent-soft: rgba(224, 122, 95, 0.14);
-      --tag-bg: #272522;
-      --tag-ink: #C5BFB5;
-      --code-bg: #0E0D0C;
-      --code-ink: #F2EFE9;
-      --inline-code-bg: #2A2724;
-      --inline-code-ink: #F0987F;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
-      --header-bg: rgba(20, 19, 18, 0.86);
+      --bg: #161618;
+      --bg-mesh:
+        radial-gradient(at 12% 0%, rgba(10, 132, 255, 0.16) 0px, transparent 50%),
+        radial-gradient(at 90% 8%, rgba(94, 92, 230, 0.14) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(48, 209, 88, 0.07) 0px, transparent 50%);
+      --bg-subtle: rgba(118, 118, 128, 0.22);
+      --segmented-bg: rgba(118, 118, 128, 0.24);
+      --surface: rgba(38, 38, 42, 0.84);
+      --surface-solid: #26262A;
+      --surface-hover: rgba(48, 48, 54, 0.94);
+      --glass-modal: rgba(34, 34, 38, 0.84);
+      --header-bg: rgba(28, 28, 30, 0.78);
+      --ink: #F5F5F7;
+      --ink-secondary: #AEAEB2;
+      --ink-muted: #8E8E93;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --inner-highlight: rgba(255, 255, 255, 0.08);
+      --accent: #0A84FF;
+      --accent-hover: #409CFF;
+      --accent-soft: rgba(10, 132, 255, 0.20);
+      --focus-ring: rgba(10, 132, 255, 0.38);
+      --tag-bg: rgba(255, 255, 255, 0.09);
+      --tag-ink: #D1D1D6;
+      --code-bg: #111113;
+      --code-ink: #F5F5F7;
+      --inline-code-bg: rgba(10, 132, 255, 0.18);
+      --inline-code-ink: #64D2FF;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
     }
 
     *, *::before, *::after {
@@ -85,12 +109,30 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: var(--font-sans);
       background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
       color: var(--ink);
-      line-height: 1.65;
-      font-size: 15.5px;
+      line-height: 1.62;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .app-page {
+      display: none;
+    }
+
+    .app-page.active {
+      display: block;
     }
 
     a {
@@ -108,7 +150,6 @@
       color: var(--accent);
     }
 
-    /* Layout Container */
     .container {
       width: 100%;
       max-width: var(--container);
@@ -117,15 +158,37 @@
     }
 
     /* =========================================================================
-       HEADER / MASTHEAD
+       macOS TRAFFIC LIGHTS & TITLEBAR HEADER
        ========================================================================= */
+    .mac-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .mac-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.16);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .mac-dot.red { background: #FF5F57; cursor: pointer; }
+    .mac-dot.yellow { background: #FEBC2E; }
+    .mac-dot.green { background: #28C840; }
+
+    .mac-dot.red:hover { filter: brightness(0.92); transform: scale(1.06); }
+
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
       border-bottom: 1px solid var(--border);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
@@ -134,71 +197,72 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 66px;
-      gap: 20px;
+      height: 56px;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.15rem;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.96rem;
       letter-spacing: -0.015em;
       white-space: nowrap;
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       border-radius: 7px;
-      background: var(--ink);
-      color: var(--bg);
+      background: linear-gradient(180deg, #5AC8FA 0%, #007AFF 100%);
+      color: #FFFFFF;
       display: grid;
       place-items: center;
-      font-family: var(--font-serif);
-      font-size: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
       font-weight: 700;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 122, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
+    /* macOS Segmented Control Navigation */
     .nav-links {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.9rem;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--segmented-bg);
+      font-size: 0.83rem;
       font-weight: 500;
       color: var(--ink-secondary);
     }
 
     .nav-links a {
-      position: relative;
-      padding: 4px 0;
-      transition: color 0.18s ease;
+      padding: 5px 13px;
+      border-radius: 7px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a:hover {
       color: var(--ink);
     }
 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 1.5px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.2s ease;
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      transform: scaleX(1);
+    .nav-links a.active {
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
     }
 
     .header-actions {
@@ -207,82 +271,95 @@
       gap: 8px;
     }
 
+    /* Native macOS Controls & Buttons */
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      height: 36px;
+      gap: 6px;
+      height: 32px;
       padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 0.84rem;
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.16s ease;
+      box-shadow: var(--shadow-xs), inset 0 1px 0 var(--inner-highlight);
+      transition: all 0.15s ease;
     }
 
     .icon-btn:hover {
       border-color: var(--border-strong);
-      color: var(--ink);
       background: var(--surface-hover);
     }
 
+    .icon-btn:active {
+      transform: scale(0.98);
+    }
+
     .icon-btn.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
+      background: linear-gradient(180deg, #2190FF 0%, var(--accent) 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .icon-btn.primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+      filter: brightness(1.06);
       color: #FFFFFF;
     }
 
     .icon-btn.square {
-      width: 36px;
+      width: 32px;
       padding: 0;
     }
 
     .kbd {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 2px 5px;
-      border-radius: 4px;
+      font-size: 0.69rem;
+      padding: 1px 5px;
+      border-radius: 5px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       color: var(--ink-muted);
     }
 
     /* =========================================================================
-       EDITORIAL HERO
+       HERO SECTION (macOS WINDOW PANEL)
        ========================================================================= */
     .hero {
-      padding: 64px 0 44px;
-      border-bottom: 1px solid var(--border);
+      padding: 36px 0 20px;
     }
 
     .hero-grid {
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 48px;
-      align-items: end;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
     }
 
     .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
+      gap: 7px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 16px;
-      font-weight: 500;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-weight: 600;
     }
 
     .kicker-dot {
@@ -293,29 +370,31 @@
     }
 
     .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4.1vw, 3.05rem);
-      line-height: 1.2;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
       color: var(--ink);
     }
 
     .hero-desc {
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       color: var(--ink-secondary);
       max-width: 60ch;
       margin: 0;
-      line-height: 1.72;
+      line-height: 1.68;
     }
 
     .hero-meta-card {
-      border-left: 1px solid var(--border);
-      padding-left: 28px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .author-inline {
@@ -325,93 +404,97 @@
     }
 
     .author-avatar {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #5AC8FA 0%, #007AFF 55%, #5856D6 100%);
+      color: #FFFFFF;
       display: grid;
       place-items: center;
-      font-family: var(--font-serif);
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 122, 255, 0.25);
     }
 
     .author-name {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       line-height: 1.3;
     }
 
     .author-role {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
+      line-height: 1.4;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .stat-num {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
       font-weight: 700;
       line-height: 1.15;
       color: var(--ink);
+      letter-spacing: -0.02em;
     }
 
     .stat-label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--ink-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* =========================================================================
-       FEATURED EDITORIAL SPOTLIGHT
+       FEATURED SPOTLIGHT CARD
        ========================================================================= */
     .featured-section {
-      padding: 40px 0 24px;
+      padding: 24px 0 18px;
     }
 
     .section-eyebrow {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       gap: 12px;
+      padding: 0 4px;
     }
 
     .section-eyebrow h2 {
-      font-family: var(--font-mono);
       font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
       margin: 0;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .featured-card {
       background: var(--surface);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 34px 38px;
+      padding: 30px 34px;
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 36px;
-      box-shadow: var(--shadow-sm);
+      gap: 32px;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .featured-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(0, 122, 255, 0.35);
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
@@ -424,25 +507,25 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
+      gap: 8px;
+      font-size: 0.79rem;
       color: var(--ink-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .category-badge {
-      font-family: var(--font-mono);
       font-size: 0.73rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .level-badge {
-      font-size: 0.74rem;
-      padding: 2px 8px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       color: var(--ink-secondary);
@@ -450,47 +533,48 @@
     }
 
     .featured-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.3vw, 1.75rem);
       line-height: 1.28;
-      font-weight: 600;
-      margin: 0 0 14px;
-      letter-spacing: -0.015em;
-      transition: color 0.18s ease;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+      transition: color 0.16s ease;
     }
 
     .featured-excerpt {
       color: var(--ink-secondary);
-      margin: 0 0 20px;
-      font-size: 0.98rem;
-      line-height: 1.7;
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.66;
     }
 
     .read-more-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
+      gap: 5px;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--accent);
     }
 
     .featured-highlights {
-      border-left: 1px solid var(--border);
-      padding-left: 28px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .highlights-label {
-      font-family: var(--font-mono);
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: var(--ink-muted);
       margin-bottom: 10px;
+      font-weight: 600;
     }
 
     .highlights-list {
@@ -499,30 +583,30 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .highlights-list li {
       position: relative;
-      padding-left: 16px;
-      font-size: 0.87rem;
+      padding-left: 15px;
+      font-size: 0.85rem;
       color: var(--ink-secondary);
       line-height: 1.5;
     }
 
     .highlights-list li::before {
-      content: "—";
+      content: "•";
       position: absolute;
       left: 0;
       color: var(--accent);
+      font-weight: 700;
     }
 
     /* =========================================================================
-       KNOWLEDGE ARCHIVE SECTION
+       KNOWLEDGE ARCHIVE (macOS FINDER DOMAINS + GROUPED NOTES LIST)
        ========================================================================= */
     .section-block {
-      padding: 52px 0;
-      border-top: 1px solid var(--border);
+      padding: 36px 0;
     }
 
     .section-header {
@@ -530,37 +614,36 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
     .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.55rem, 2.5vw, 2rem);
-      font-weight: 600;
-      margin: 0 0 6px;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(1.42rem, 2.3vw, 1.82rem);
+      font-weight: 700;
+      margin: 0 0 5px;
+      letter-spacing: -0.025em;
     }
 
     .section-subtitle {
       margin: 0;
       color: var(--ink-secondary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
-    /* Filter & Search Controls */
     .archive-controls {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .controls-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -573,7 +656,7 @@
 
     .search-box svg {
       position: absolute;
-      left: 13px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--ink-muted);
@@ -582,33 +665,35 @@
 
     .search-input {
       width: 100%;
-      height: 40px;
-      padding: 0 36px 0 38px;
-      border-radius: var(--radius-sm);
+      height: 36px;
+      padding: 0 34px 0 36px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.9rem;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      background: var(--surface-solid);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .search-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: 0 0 0 3.5px var(--focus-ring);
     }
 
     .search-clear {
       position: absolute;
-      right: 8px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: transparent;
+      background: var(--bg-subtle);
       color: var(--ink-muted);
       cursor: pointer;
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.7rem;
       display: none;
       place-items: center;
     }
@@ -619,32 +704,32 @@
 
     .search-clear:hover {
       color: var(--ink);
-      background: var(--bg-subtle);
     }
 
     .controls-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .select-control {
-      height: 40px;
+      height: 36px;
       padding: 0 12px;
-      border-radius: var(--radius-sm);
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
+      background: var(--surface-solid);
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
       cursor: pointer;
     }
 
     .view-toggle {
       display: inline-flex;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      background: var(--segmented-bg);
+      border-radius: 9px;
       padding: 3px;
       gap: 2px;
     }
@@ -653,9 +738,9 @@
       border: none;
       background: transparent;
       color: var(--ink-muted);
-      height: 32px;
+      height: 30px;
       width: 34px;
-      border-radius: 4px;
+      border-radius: 6px;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -663,16 +748,9 @@
     }
 
     .view-btn.active {
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .filter-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
     }
 
     .pill {
@@ -682,11 +760,12 @@
       padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--ink-secondary);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
+      box-shadow: var(--shadow-xs);
       transition: all 0.16s ease;
     }
 
@@ -696,38 +775,207 @@
     }
 
     .pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
+      background: var(--accent);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
     }
 
     .pill-count {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
-    /* Editorial List View */
+    /* macOS Finder Folder Cards (Level 1) */
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 14px;
+    }
+
+    .domain-card {
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .domain-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 122, 255, 0.38);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .domain-card:hover .domain-card-title {
+      color: var(--accent);
+    }
+
+    .domain-card:hover .domain-card-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .domain-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .domain-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mac-folder-icon {
+      filter: drop-shadow(0 2px 4px rgba(0, 122, 255, 0.22));
+      flex-shrink: 0;
+    }
+
+    .domain-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .domain-count {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .domain-card-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.32;
+      margin: 0;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      transition: color 0.15s ease;
+    }
+
+    .domain-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .domain-card-arrow {
+      transition: transform 0.15s ease, color 0.15s ease;
+      color: var(--ink-muted);
+    }
+
+    /* Domain Detail Header (Level 2) */
+    .domain-detail-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
+      flex-wrap: wrap;
+    }
+
+    .domain-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .domain-breadcrumb:hover {
+      text-decoration: underline;
+    }
+
+    .domain-detail-title {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 5px;
+      line-height: 1.25;
+    }
+
+    .domain-detail-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+    }
+
+    .domain-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* macOS Grouped List View */
     .articles-list {
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
+      overflow: hidden;
     }
 
     .article-row {
       display: grid;
-      grid-template-columns: 155px 1fr auto;
-      gap: 24px;
+      grid-template-columns: 145px 1fr auto;
+      gap: 20px;
       align-items: start;
-      padding: 26px 12px;
+      padding: 20px 24px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background-color 0.16s ease;
-      border-radius: 4px;
+      transition: background-color 0.14s ease;
+    }
+
+    .article-row:last-child {
+      border-bottom: none;
     }
 
     .article-row:hover {
-      background: var(--surface);
+      background: var(--accent-soft);
     }
 
     .article-row:hover .article-row-title {
@@ -736,29 +984,30 @@
 
     .article-row-date {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
-      padding-top: 4px;
+      padding-top: 3px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .article-row-title {
-      font-family: var(--font-serif);
-      font-size: 1.28rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
       line-height: 1.35;
       font-weight: 600;
-      margin: 0 0 8px;
-      transition: color 0.16s ease;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
+      transition: color 0.14s ease;
     }
 
     .article-row-excerpt {
       color: var(--ink-secondary);
-      font-size: 0.92rem;
-      margin: 0 0 12px;
+      font-size: 0.89rem;
+      margin: 0 0 10px;
       max-width: 68ch;
-      line-height: 1.62;
+      line-height: 1.58;
     }
 
     .tag-list {
@@ -768,10 +1017,10 @@
     }
 
     .tag {
-      font-family: var(--font-mono);
       font-size: 0.72rem;
+      font-weight: 500;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 6px;
       background: var(--tag-bg);
       color: var(--tag-ink);
     }
@@ -787,26 +1036,29 @@
     /* Grid View */
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
     }
 
     .article-card {
       background: var(--surface);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       cursor: pointer;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .article-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-strong);
+      border-color: rgba(0, 122, 255, 0.35);
       box-shadow: var(--shadow-md);
     }
 
@@ -815,28 +1067,29 @@
     }
 
     .article-card-title {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      line-height: 1.38;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      line-height: 1.35;
       font-weight: 600;
-      margin: 10px 0 10px;
-      transition: color 0.16s ease;
+      letter-spacing: -0.015em;
+      margin: 8px 0 8px;
+      transition: color 0.15s ease;
     }
 
     .article-card-excerpt {
       color: var(--ink-secondary);
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .article-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
       font-family: var(--font-mono);
     }
@@ -847,64 +1100,69 @@
       color: var(--ink-muted);
       cursor: pointer;
       padding: 4px;
-      border-radius: 4px;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
-      transition: color 0.15s ease;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     .bookmark-mini:hover,
     .bookmark-mini.saved {
       color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .empty-state {
       text-align: center;
-      padding: 56px 20px;
+      padding: 48px 20px;
       background: var(--surface);
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       color: var(--ink-secondary);
+      box-shadow: var(--shadow-sm);
     }
 
     .empty-state h3 {
-      font-family: var(--font-serif);
+      font-family: var(--font-display);
       margin: 0 0 8px;
       color: var(--ink);
     }
 
     /* =========================================================================
-       CURATED RESOURCES SECTION (BOOKS, TOOLS, REFERENCES)
+       CURATED RESOURCES (BOOKS, LEGAL DOCS, TOOLS)
        ========================================================================= */
     .resources-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .resources-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .resource-card {
       background: var(--surface);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
       transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .resource-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(0, 122, 255, 0.35);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
     }
 
     .resource-top {
@@ -915,41 +1173,42 @@
     }
 
     .resource-type {
-      font-family: var(--font-mono);
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
+      font-weight: 600;
       color: var(--ink-muted);
     }
 
     .resource-pick {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
     }
 
     .resource-title {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
       font-weight: 600;
+      letter-spacing: -0.015em;
       margin: 0 0 3px;
       line-height: 1.35;
     }
 
     .resource-author {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
       margin-bottom: 10px;
     }
 
     .resource-note {
-      font-size: 0.89rem;
+      font-size: 0.87rem;
       color: var(--ink-secondary);
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .resource-footer {
@@ -958,13 +1217,13 @@
       justify-content: space-between;
       padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
 
     .resource-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -974,30 +1233,44 @@
     }
 
     /* =========================================================================
-       ABOUT / COLOPHON & FOOTER
+       ABOUT PANEL & macOS STATUS-BAR FOOTER
        ========================================================================= */
     .about-box {
-      background: var(--bg-subtle);
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 36px 40px;
+      padding: 32px 36px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
+      gap: 36px;
       align-items: start;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
     }
 
     .about-box h2 {
-      font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-family: var(--font-display);
+      font-size: 1.48rem;
       margin: 0 0 12px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.025em;
     }
 
     .about-box p {
       color: var(--ink-secondary);
-      margin: 0 0 14px;
-      line-height: 1.72;
+      margin: 0 0 12px;
+      line-height: 1.68;
+      font-size: 0.94rem;
+    }
+
+    .about-box code {
+      font-family: var(--font-mono);
+      font-size: 0.83em;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-ink);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
     .principles-list {
@@ -1006,15 +1279,15 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .principles-list li {
-      padding: 12px 14px;
-      background: var(--surface);
+      padding: 13px 16px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.87rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
       color: var(--ink-secondary);
     }
 
@@ -1022,14 +1295,18 @@
       display: block;
       color: var(--ink);
       margin-bottom: 2px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     .site-footer {
+      margin-top: 24px;
       border-top: 1px solid var(--border);
-      padding: 32px 0 44px;
+      background: var(--header-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      padding: 20px 0 26px;
       color: var(--ink-muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .footer-inner {
@@ -1037,27 +1314,47 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
+    }
+
+    .footer-left {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .version-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 122, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
+      font-weight: 500;
     }
 
     .footer-links a:hover {
-      color: var(--ink);
+      color: var(--accent);
     }
 
     /* =========================================================================
-       ARTICLE READER OVERLAY (FULL EDITORIAL READING EXPERIENCE)
+       macOS READING SHEET (ARTICLE READER OVERLAY)
        ========================================================================= */
     .reader-overlay {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
       overflow-y: auto;
       display: none;
       opacity: 0;
@@ -1074,7 +1371,7 @@
       top: 0;
       left: 0;
       height: 3px;
-      background: var(--accent);
+      background: linear-gradient(90deg, #5AC8FA, var(--accent));
       width: 0%;
       z-index: 95;
       transition: width 0.08s linear;
@@ -1085,8 +1382,8 @@
       top: 0;
       z-index: 85;
       background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -1094,7 +1391,7 @@
       max-width: var(--container);
       margin: 0 auto;
       padding: 0 24px;
-      height: 60px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1102,8 +1399,8 @@
     }
 
     .reader-topbar-title {
-      font-family: var(--font-serif);
-      font-size: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--ink-secondary);
       white-space: nowrap;
@@ -1115,79 +1412,91 @@
     .reader-tools {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .reader-layout {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 48px 24px 96px;
+      padding: 36px 24px 88px;
       display: grid;
-      grid-template-columns: minmax(0, 700px) 240px;
-      gap: 64px;
+      grid-template-columns: minmax(0, 720px) 240px;
+      gap: 40px;
       align-items: start;
       justify-content: center;
     }
 
+    .reader-layout > article {
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 38px 42px;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--inner-highlight);
+    }
+
     .reader-header {
-      margin-bottom: 34px;
-      padding-bottom: 26px;
+      margin-bottom: 28px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
     }
 
     .reader-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-      line-height: 1.22;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
       font-weight: 700;
-      margin: 14px 0 16px;
-      letter-spacing: -0.02em;
+      margin: 12px 0 14px;
+      letter-spacing: -0.03em;
     }
 
     .reader-summary {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--ink-secondary);
-      line-height: 1.7;
-      margin: 0 0 18px;
+      line-height: 1.66;
+      margin: 0 0 16px;
     }
 
-    /* Markdown Prose Typography */
+    /* Prose Typography */
     .prose {
-      font-size: calc(1.03rem * var(--reader-font-scale));
-      line-height: 1.82;
+      font-size: calc(0.99rem * var(--reader-font-scale));
+      line-height: 1.78;
       color: var(--ink);
     }
 
     .prose h2 {
-      font-family: var(--font-serif);
-      font-size: 1.55em;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 1.42em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       line-height: 1.3;
-      margin: 2.1em 0 0.7em;
+      margin: 2em 0 0.65em;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
-      scroll-margin-top: 84px;
+      scroll-margin-top: 78px;
     }
 
     .prose h3 {
-      font-family: var(--font-serif);
-      font-size: 1.22em;
+      font-family: var(--font-display);
+      font-size: 1.15em;
       font-weight: 600;
-      margin: 1.7em 0 0.55em;
-      scroll-margin-top: 84px;
+      letter-spacing: -0.015em;
+      margin: 1.6em 0 0.5em;
+      scroll-margin-top: 78px;
     }
 
     .prose p {
-      margin: 0 0 1.25em;
+      margin: 0 0 1.2em;
     }
 
     .prose ul, .prose ol {
-      margin: 0 0 1.35em;
+      margin: 0 0 1.3em;
       padding-left: 1.45em;
     }
 
     .prose li {
-      margin-bottom: 0.48em;
+      margin-bottom: 0.45em;
     }
 
     .prose strong {
@@ -1202,13 +1511,12 @@
     }
 
     .prose blockquote {
-      margin: 1.6em 0;
-      padding: 16px 20px;
+      margin: 1.5em 0;
+      padding: 14px 18px;
       border-left: 3px solid var(--accent);
-      background: var(--bg-subtle);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
       color: var(--ink-secondary);
-      font-style: italic;
     }
 
     .prose blockquote p:last-child {
@@ -1221,52 +1529,55 @@
       background: var(--inline-code-bg);
       color: var(--inline-code-ink);
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
+    /* macOS Terminal Style Code Blocks */
     .code-block-wrap {
-      margin: 1.6em 0;
-      border-radius: var(--radius-md);
+      margin: 1.5em 0;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--code-bg);
+      box-shadow: var(--shadow-sm);
     }
 
     .code-block-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.05);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: #A8A29E;
+      font-size: 0.73rem;
+      color: #A1A1AA;
     }
 
     .copy-code-btn {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: transparent;
-      color: #D6D3D1;
-      font-family: var(--font-mono);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E4E4E7;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 4px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .copy-code-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
     }
 
     .code-block-wrap pre {
       margin: 0;
-      padding: 16px 18px;
+      padding: 15px 18px;
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.65;
       color: var(--code-ink);
     }
@@ -1281,8 +1592,11 @@
     .prose table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1.6em 0;
-      font-size: 0.9em;
+      margin: 1.5em 0;
+      font-size: 0.88em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
     }
 
     .prose th, .prose td {
@@ -1297,33 +1611,42 @@
       color: var(--ink);
     }
 
+    .prose tr:last-child td {
+      border-bottom: none;
+    }
+
     .prose hr {
       border: none;
       border-top: 1px solid var(--border);
-      margin: 2.2em 0;
+      margin: 2em 0;
     }
 
-    /* Sticky Table of Contents */
+    /* Sticky macOS Sidebar TOC */
     .reader-sidebar {
       position: sticky;
-      top: 96px;
+      top: 82px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
     }
 
     .toc-box {
-      border-left: 1px solid var(--border);
-      padding-left: 16px;
+      background: var(--surface);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .toc-title {
-      font-family: var(--font-mono);
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
+      font-weight: 600;
       color: var(--ink-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .toc-list {
@@ -1332,74 +1655,80 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
     .toc-list a {
       display: block;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--ink-secondary);
-      line-height: 1.45;
-      transition: color 0.15s ease;
+      line-height: 1.4;
+      padding: 5px 8px;
+      border-radius: 7px;
+      transition: all 0.14s ease;
     }
 
     .toc-list a:hover,
     .toc-list a.active {
+      background: var(--accent-soft);
       color: var(--accent);
       font-weight: 500;
     }
 
-    .toc-list li.toc-h3 {
-      padding-left: 12px;
-      font-size: 0.8rem;
+    .toc-list li.toc-h3 a {
+      padding-left: 18px;
+      font-size: 0.79rem;
     }
 
     .related-section {
-      margin-top: 56px;
-      padding-top: 32px;
+      margin-top: 44px;
+      padding-top: 26px;
       border-top: 1px solid var(--border);
     }
 
     .related-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
     }
 
     .related-card {
-      padding: 18px;
-      border-radius: var(--radius-md);
+      padding: 16px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg-subtle);
       cursor: pointer;
-      transition: border-color 0.16s ease;
+      transition: all 0.16s ease;
     }
 
     .related-card:hover {
       border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .related-card h4 {
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      margin: 6px 0 0;
-      line-height: 1.4;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin: 8px 0 0;
+      line-height: 1.38;
     }
 
     /* =========================================================================
-       MODALS (COMMAND SEARCH & NOTE COMPOSER)
+       macOS SPOTLIGHT & SHEET MODALS
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 14, 13, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding: 72px 20px 24px;
+      padding: 76px 20px 24px;
       overflow-y: auto;
     }
 
@@ -1409,16 +1738,18 @@
 
     .modal-panel {
       width: 100%;
-      max-width: 640px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
+      max-width: 620px;
+      background: var(--glass-modal);
+      backdrop-filter: saturate(200%) blur(30px);
+      -webkit-backdrop-filter: saturate(200%) blur(30px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--inner-highlight);
       overflow: hidden;
     }
 
     .modal-panel.wide {
-      max-width: 820px;
+      max-width: 800px;
     }
 
     .cmd-input-wrap {
@@ -1433,23 +1764,24 @@
       flex: 1;
       border: none;
       background: transparent;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      font-weight: 400;
       outline: none;
     }
 
     .cmd-results {
-      max-height: 400px;
+      max-height: 410px;
       overflow-y: auto;
-      padding: 10px;
+      padding: 8px 10px 12px;
     }
 
     .cmd-group-label {
-      font-family: var(--font-mono);
       font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
+      font-weight: 600;
       color: var(--ink-muted);
-      padding: 8px 10px 4px;
+      padding: 10px 10px 4px;
     }
 
     .cmd-item {
@@ -1457,46 +1789,56 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: background-color 0.12s ease;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .cmd-item:hover {
-      background: var(--bg-subtle);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .cmd-item:hover .cmd-item-sub,
+    .cmd-item:hover .kbd {
+      color: rgba(255, 255, 255, 0.88);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .cmd-item-title {
       font-weight: 500;
-      font-size: 0.93rem;
+      font-size: 0.91rem;
     }
 
     .cmd-item-sub {
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       color: var(--ink-muted);
     }
 
-    /* Composer Modal */
+    /* Composer Sheet Modal */
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 24px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border);
+      background: var(--header-bg);
     }
 
     .modal-header h3 {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
       margin: 0;
     }
 
     .modal-body {
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .form-grid {
@@ -1508,28 +1850,29 @@
     .form-field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .form-field label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--ink-secondary);
     }
 
     .form-input, .form-textarea {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.9rem;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      font-size: 0.88rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .form-textarea {
-      min-height: 210px;
+      min-height: 200px;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       line-height: 1.6;
       resize: vertical;
     }
@@ -1537,6 +1880,7 @@
     .form-input:focus, .form-textarea:focus {
       outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--focus-ring);
     }
 
     .modal-footer {
@@ -1544,27 +1888,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 24px;
+      padding: 14px 20px;
       border-top: 1px solid var(--border);
-      background: var(--bg-subtle);
+      background: var(--header-bg);
       flex-wrap: wrap;
     }
 
     .helper-hint {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink-muted);
     }
 
+    /* macOS Notification Toast */
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
       z-index: 120;
-      background: var(--ink);
-      color: var(--bg);
+      background: var(--glass-modal);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
       padding: 11px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
       font-weight: 500;
       box-shadow: var(--shadow-md);
       transform: translateY(16px);
@@ -1586,51 +1934,71 @@
       .featured-card,
       .about-box {
         grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .hero-meta-card,
-      .featured-highlights {
-        border-left: none;
-        border-top: 1px solid var(--border);
-        padding-left: 0;
-        padding-top: 22px;
+        gap: 24px;
       }
 
       .reader-layout {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 24px;
       }
 
       .reader-sidebar {
         position: static;
         order: -1;
       }
+
+      .reader-layout > article {
+        padding: 26px 22px;
+      }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
+      .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 10px;
+      }
+
       .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-links a {
+        flex: 1;
+        text-align: center;
+        padding: 5px 8px;
+      }
+
+      .mac-lights {
         display: none;
+      }
+
+      .hero-grid {
+        padding: 24px 20px;
+      }
+
+      .featured-card {
+        padding: 22px 20px;
+      }
+
+      .about-box {
+        padding: 24px 20px;
       }
 
       .article-row {
         grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 20px 4px;
+        gap: 8px;
+        padding: 18px 18px;
       }
 
       .article-row-right {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-      }
-
-      .featured-card {
-        padding: 24px;
-      }
-
-      .about-box {
-        padding: 26px 22px;
       }
 
       .form-grid {
@@ -1643,39 +2011,69 @@
     }
   </style>
 </head>
+
 <body>
   <!-- =========================================================================
-       HEADER / MASTHEAD
+       macOS TITLEBAR / TOOLBAR HEADER
        ========================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="brandLink">
-        <span class="brand-mark" id="brandMark">K</span>
-        <span id="brandName">Sổ Tay Kỹ Thuật</span>
-      </a>
+      <div class="header-left">
+        <div class="mac-lights" aria-hidden="true">
+          <span class="mac-dot red"></span>
+          <span class="mac-dot yellow"></span>
+          <span class="mac-dot green"></span>
+        </div>
+        <a href="#kien-thuc" class="brand" id="brandLink">
+          <span class="brand-mark" id="brandMark">T</span>
+          <span id="brandName">Sổ Tay Tri Thức</span>
+        </a>
+      </div>
 
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#top" class="active">Trang chủ</a>
-        <a href="#kien-thuc">Kho kiến thức</a>
-        <a href="#tai-nguyen">Sách &amp; Công cụ</a>
-        <a href="#gioi-thieu">Về trang này</a>
+      <nav class="nav-links" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#kien-thuc" data-tab="kien-thuc" class="active">Kho kiến thức</a>
+        <a href="#tai-nguyen" data-tab="tai-nguyen">Tủ sách</a>
+        <a href="#gioi-thieu" data-tab="gioi-thieu">Giới thiệu</a>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" id="openSearchBtn" title="Tìm kiếm nhanh (Ctrl+K)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="btn-text-hide-sm">Tìm nhanh</span>
-          <span class="kbd btn-text-hide-sm">Ctrl K</span>
+        <button class="icon-btn" id="openSearchBtn" title="Spotlight — Tìm kiếm nhanh (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="btn-text-hide-sm">Spotlight</span>
+          <span class="kbd btn-text-hide-sm">⌘K</span>
         </button>
 
         <button class="icon-btn primary" id="openComposerBtn" title="Viết ghi chú mới">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-          <span class="btn-text-hide-sm">Viết ghi chú</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span class="btn-text-hide-sm">Ghi chú</span>
         </button>
 
-        <button class="icon-btn square" id="themeToggleBtn" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển giao diện Sáng/Tối">
-          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button class="icon-btn square" id="themeToggleBtn" aria-label="Chuyển giao diện Sáng/Tối"
+          title="Chuyển giao diện Sáng/Tối (macOS Appearance)">
+          <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -1683,85 +2081,41 @@
 
   <main id="top">
     <!-- =======================================================================
-         EDITORIAL HERO
+         TRANG CHÍNH: KHO KIẾN THỨC (CHỈ HIỂN THỊ 8 LĨNH VỰC -> BÀI VIẾT RIÊNG)
          ======================================================================= -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="kicker">
-            <span class="kicker-dot"></span>
-            <span id="heroKicker">SỔ TAY KỸ THUẬT • XUẤT BẢN CÁ NHÂN</span>
-          </div>
-          <h1 id="heroHeadline">Ghi chép về kiến trúc phần mềm, lập trình và tư duy kỹ thuật.</h1>
-          <p class="hero-desc" id="heroDesc">
-            Nơi tôi hệ thống hóa những kiến thức đã học, phân tích các bài toán kỹ thuật thực tế và lưu lại những cuốn sách, công cụ đáng tin cậy nhất trong quá trình làm nghề.
-          </p>
-        </div>
-
-        <aside class="hero-meta-card">
-          <div class="author-inline">
-            <div class="author-avatar" id="authorAvatar">MK</div>
-            <div>
-              <div class="author-name" id="authorName">Nguyễn Minh Khôi</div>
-              <div class="author-role" id="authorRole">Software Engineer • System Design</div>
-            </div>
-          </div>
-          <div class="hero-stats">
-            <div>
-              <div class="stat-num" id="statArticles">0</div>
-              <div class="stat-label">Bài viết</div>
-            </div>
-            <div>
-              <div class="stat-num" id="statTopics">0</div>
-              <div class="stat-label">Chủ đề</div>
-            </div>
-            <div>
-              <div class="stat-num" id="statResources">0</div>
-              <div class="stat-label">Tài nguyên</div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         FEATURED ARTICLE SPOTLIGHT
-         ======================================================================= -->
-    <section class="featured-section" aria-label="Bài viết tiêu điểm">
-      <div class="container">
-        <div class="section-eyebrow">
-          <h2>Bài viết tiêu điểm</h2>
-          <span style="font-size:0.82rem;color:var(--ink-muted);" id="featuredUpdated"></span>
-        </div>
-        <div id="featuredContainer"></div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         KNOWLEDGE ARCHIVE
-         ======================================================================= -->
-    <section class="section-block" id="kien-thuc">
+    <section class="section-block app-page active" id="kien-thuc">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Kho kiến thức &amp; Ghi chú</h2>
-            <p class="section-subtitle">Các bài phân tích chuyên sâu, ghi chú thực hành và bài học đúc kết theo từng chủ đề.</p>
+            <h2 class="section-title">Kho kiến thức theo lĩnh vực</h2>
+            <p class="section-subtitle" id="archiveSubtitle">Chọn một lĩnh vực bên dưới để xem danh sách các bài viết và ghi chú chuyên sâu.</p>
           </div>
           <button class="pill" id="savedFilterBtn" title="Chỉ xem bài đã đánh dấu">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
             Đã lưu (<span id="savedCount">0</span>)
           </button>
         </div>
 
+        <!-- Thanh tiêu đề khi đang xem bên trong 1 lĩnh vực cụ thể -->
+        <div id="domainDetailHeader" style="display:none;"></div>
+
         <div class="archive-controls">
           <div class="controls-top">
             <div class="search-box">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" class="search-input" id="articleSearchInput" placeholder="Tìm theo tiêu đề, từ khóa (vd: Luật Đất đai, ĐTM, Windows, Android TV, Symbian)..." />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="text" class="search-input" id="articleSearchInput"
+                placeholder="Tìm nhanh bài viết hoặc lĩnh vực (vd: Luật Đất đai, ĐTM, Windows, Symbian)..." />
               <button class="search-clear" id="clearSearchBtn" aria-label="Xóa từ khóa">✕</button>
             </div>
 
-            <div class="controls-right">
+            <div class="controls-right" id="articleViewControls" style="display:none;">
               <select class="select-control" id="sortSelect" aria-label="Sắp xếp bài viết">
                 <option value="newest">Mới nhất trước</option>
                 <option value="oldest">Cũ nhất trước</option>
@@ -1771,16 +2125,28 @@
 
               <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
                 <button class="view-btn active" id="viewListBtn" title="Danh sách tạp chí">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
                 </button>
                 <button class="view-btn" id="viewGridBtn" title="Lưới thẻ">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                  </svg>
                 </button>
               </div>
             </div>
           </div>
-
-          <div class="filter-pills" id="categoryPills"></div>
         </div>
 
         <div id="articlesContainer"></div>
@@ -1790,12 +2156,13 @@
     <!-- =======================================================================
          CURATED RESOURCES (BOOKS, TOOLS, REFERENCES)
          ======================================================================= -->
-    <section class="section-block" id="tai-nguyen">
+    <section class="section-block app-page" id="tai-nguyen">
       <div class="container">
         <div class="section-header">
           <div>
             <h2 class="section-title">Tủ sách, Văn bản Pháp luật &amp; Công cụ</h2>
-            <p class="section-subtitle">Hệ thống văn bản quy phạm pháp luật, sách chuyên ngành, tài liệu chính hãng và công cụ thực hành tương ứng với 8 mảng kiến thức.</p>
+            <p class="section-subtitle">Hệ thống văn bản quy phạm pháp luật, sách chuyên ngành, tài liệu chính hãng và
+              công cụ thực hành tương ứng với 8 mảng kiến thức.</p>
           </div>
         </div>
 
@@ -1807,32 +2174,62 @@
     <!-- =======================================================================
          ABOUT / COLOPHON
          ======================================================================= -->
-    <section class="section-block" id="gioi-thieu">
+    <section class="section-block app-page" id="gioi-thieu">
       <div class="container">
         <div class="about-box">
           <div>
-            <div class="kicker" style="margin-bottom:10px;">VỀ KHU VƯỜN TRI THỨC NÀY</div>
+            <div class="kicker" style="margin-bottom:10px;">VỀ KHO TRI THỨC NÀY</div>
             <h2>Viết để hiểu sâu hơn, lưu giữ để chia sẻ lâu dài.</h2>
             <p id="aboutParagraph1">
-              Trang web này là sổ tay mở của tôi — nơi mọi khái niệm kỹ thuật đều được diễn giải lại bằng ngôn ngữ rõ ràng nhất có thể, đi kèm ví dụ thực tế và những điểm dễ mắc sai lầm.
+              Trang web này là sổ tay mở của tôi — nơi mọi khái niệm đều được hệ thống hóa rõ ràng theo từng lĩnh vực.
             </p>
             <p>
-              Toàn bộ trang được đóng gói gọn trong một file HTML duy nhất. Bạn có thể bấm <strong>+ Viết ghi chú</strong> để thêm bài viết ngay trên trình duyệt, hoặc mở file này bằng trình soạn thảo mã nguồn để chỉnh sửa trực tiếp phần <code>SITE_CONFIG</code>, <code>ARTICLES</code> và <code>RESOURCES</code>.
+              Toàn bộ trang được đóng gói gọn trong một file HTML duy nhất. Bạn có thể bấm <strong>+ Ghi chú</strong> để
+              thêm bài viết ngay trên trình duyệt, hoặc mở file này bằng trình soạn thảo mã nguồn để chỉnh sửa trực tiếp
+              phần <code>SITE_CONFIG</code>, <code>DOMAINS</code>, <code>DEFAULT_ARTICLES</code> và
+              <code>RESOURCES</code>.
             </p>
+
+            <div class="hero-meta-card" style="margin-top:20px;">
+              <div class="author-inline">
+                <div class="author-avatar" id="authorAvatar">TT</div>
+                <div>
+                  <div class="author-name" id="authorName">Thánh Thơ</div>
+                  <div class="author-role" id="authorRole">Tài nguyên &amp; Môi trường • Công nghệ</div>
+                </div>
+              </div>
+              <div class="hero-stats">
+                <div>
+                  <div class="stat-num" id="statTopics">0</div>
+                  <div class="stat-label">Lĩnh vực</div>
+                </div>
+                <div>
+                  <div class="stat-num" id="statArticles">0</div>
+                  <div class="stat-label">Bài viết</div>
+                </div>
+                <div>
+                  <div class="stat-num" id="statResources">0</div>
+                  <div class="stat-label">Tài liệu</div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <ul class="principles-list">
             <li>
               <strong>Chính xác &amp; Có căn cứ</strong>
-              Các nội dung pháp luật đất đai, môi trường, địa chất luôn gắn với số hiệu văn bản và quy trình thực tiễn rõ ràng.
+              Các nội dung pháp luật đất đai, môi trường, địa chất luôn gắn với số hiệu văn bản và quy trình thực tiễn
+              rõ ràng.
             </li>
             <li>
               <strong>Thực hành &amp; Làm chủ thiết bị</strong>
-              Kinh nghiệm sử dụng Windows, iOS, Android, Android TV và Nokia Symbian OS được đúc kết từ thao tác trực tiếp, dễ áp dụng.
+              Kinh nghiệm sử dụng Windows, iOS, Android, Android TV và Nokia Symbian OS được đúc kết từ thao tác trực
+              tiếp, dễ áp dụng.
             </li>
             <li>
               <strong>Gọn nhẹ &amp; Không sao nhãng</strong>
-              Thiết kế ưu tiên trải nghiệm đọc mạch lạc, có chế độ Sáng/Tối, mục lục tự động và tìm kiếm tức thì.
+              Thiết kế ưu tiên trải nghiệm đọc mạch lạc kiểu macOS, có chế độ Sáng/Tối, mục lục tự động và tìm kiếm
+              Spotlight tức thì.
             </li>
           </ul>
         </div>
@@ -1841,26 +2238,39 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER
+       FOOTER (macOS STATUS BAR + VERSION)
        ========================================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div id="footerCopyright">© 2026 Nguyễn Minh Khôi — Sổ Tay Kỹ Thuật</div>
+      <div class="footer-left">
+        <span id="footerCopyright">© 2026 Thánh Thơ — Sổ Tay Tri Thức</span>
+        <span class="version-badge" id="siteVersion">Version 1.0.7</span>
+      </div>
       <div class="footer-links" id="footerLinks"></div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       ARTICLE READER OVERLAY
+       ARTICLE READER OVERLAY (macOS READING SHEET)
        ========================================================================= -->
   <div class="reading-progress" id="readingProgress"></div>
   <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Đọc bài viết">
     <div class="reader-topbar">
       <div class="reader-topbar-inner">
-        <button class="icon-btn" id="closeReaderBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Quay lại
-        </button>
+        <div class="header-left">
+          <div class="mac-lights" aria-hidden="true">
+            <span class="mac-dot red" id="readerRedDot" title="Đóng"></span>
+            <span class="mac-dot yellow"></span>
+            <span class="mac-dot green"></span>
+          </div>
+          <button class="icon-btn" id="closeReaderBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            Quay lại
+          </button>
+        </div>
 
         <div class="reader-topbar-title" id="readerTopTitle"></div>
 
@@ -1868,10 +2278,14 @@
           <button class="icon-btn square" id="fontDecBtn" title="Giảm cỡ chữ">A-</button>
           <button class="icon-btn square" id="fontIncBtn" title="Tăng cỡ chữ">A+</button>
           <button class="icon-btn" id="readerBookmarkBtn" title="Đánh dấu bài viết">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
             <span class="btn-text-hide-sm" id="readerBookmarkText">Lưu bài</span>
           </button>
-          <button class="icon-btn" id="deleteCustomArticleBtn" style="display:none;color:var(--accent);" title="Xóa bài tự viết">
+          <button class="icon-btn" id="deleteCustomArticleBtn" style="display:none;color:var(--accent);"
+            title="Xóa bài tự viết">
             Xóa
           </button>
         </div>
@@ -1905,8 +2319,13 @@
   <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
     <div class="modal-panel">
       <div class="cmd-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" class="cmd-input" id="cmdSearchInput" placeholder="Tìm bài viết, chủ đề, sách hoặc công cụ..." />
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted)">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" class="cmd-input" id="cmdSearchInput"
+          placeholder="Tìm bài viết, chủ đề, sách hoặc công cụ..." />
         <span class="kbd">ESC</span>
       </div>
       <div class="cmd-results" id="cmdResults"></div>
@@ -1919,20 +2338,29 @@
   <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-label="Viết ghi chú mới">
     <div class="modal-panel wide">
       <div class="modal-header">
-        <h3>Thêm bài viết / ghi chú mới</h3>
+        <div class="header-left">
+          <div class="mac-lights" aria-hidden="true">
+            <span class="mac-dot red" id="composerRedDot" title="Đóng"></span>
+            <span class="mac-dot yellow"></span>
+            <span class="mac-dot green"></span>
+          </div>
+          <h3>Thêm bài viết / ghi chú mới</h3>
+        </div>
         <button class="icon-btn square" id="closeComposerBtn" aria-label="Đóng">✕</button>
       </div>
       <form id="composerForm">
         <div class="modal-body">
           <div class="form-field">
             <label for="noteTitle">Tiêu đề bài viết *</label>
-            <input type="text" id="noteTitle" class="form-input" required placeholder="VD: Cách tối ưu hóa truy vấn SQL trong hệ thống lớn" />
+            <input type="text" id="noteTitle" class="form-input" required
+              placeholder="VD: Cách tối ưu hóa truy vấn SQL trong hệ thống lớn" />
           </div>
 
           <div class="form-grid">
             <div class="form-field">
               <label for="noteCategory">Chủ đề *</label>
-              <input type="text" id="noteCategory" class="form-input" required list="categorySuggestions" placeholder="VD: Luật Đất đai hoặc Máy tính Windows" />
+              <input type="text" id="noteCategory" class="form-input" required list="categorySuggestions"
+                placeholder="VD: Luật Đất đai hoặc Máy tính Windows" />
               <datalist id="categorySuggestions">
                 <option value="Luật Đất đai"></option>
                 <option value="Môi trường"></option>
@@ -1961,18 +2389,22 @@
             </div>
             <div class="form-field">
               <label for="noteSummary">Tóm tắt ngắn *</label>
-              <input type="text" id="noteSummary" class="form-input" required placeholder="1-2 câu mô tả điểm cốt lõi của bài viết..." />
+              <input type="text" id="noteSummary" class="form-input" required
+                placeholder="1-2 câu mô tả điểm cốt lõi của bài viết..." />
             </div>
           </div>
 
           <div class="form-field">
-            <label for="noteContent">Nội dung (hỗ trợ Markdown: ## Tiêu đề, **đậm**, `code`, ```khối mã```, > trích dẫn, - danh sách) *</label>
-            <textarea id="noteContent" class="form-textarea" required placeholder="## Bối cảnh vấn đề&#10;&#10;Viết kiến thức của bạn ở đây...&#10;&#10;```js&#10;console.log('Hello knowledge!');&#10;```"></textarea>
+            <label for="noteContent">Nội dung (hỗ trợ Markdown: ## Tiêu đề, **đậm**, `code`, ```khối mã```, > trích dẫn,
+              - danh sách) *</label>
+            <textarea id="noteContent" class="form-textarea" required
+              placeholder="## Bối cảnh vấn đề&#10;&#10;Viết kiến thức của bạn ở đây...&#10;&#10;```js&#10;console.log('Hello knowledge!');&#10;```"></textarea>
           </div>
         </div>
 
         <div class="modal-footer">
-          <span class="helper-hint">Lưu tức thì trên trình duyệt &amp; có thể sao chép mã để dán cố định vào file HTML.</span>
+          <span class="helper-hint">Lưu tức thì trên trình duyệt &amp; có thể sao chép mã để dán cố định vào file
+            HTML.</span>
           <div style="display:flex;gap:8px;">
             <button type="button" class="icon-btn" id="copyArticleSnippetBtn">Sao chép mã JS</button>
             <button type="submit" class="icon-btn primary">Lưu &amp; Hiển thị</button>
@@ -1996,6 +2428,7 @@
        1. THÔNG TIN CÁ NHÂN & CẤU HÌNH TRANG (CHỈNH SỬA TẠI ĐÂY)
        ------------------------------------------------------------------------- */
     const SITE_CONFIG = {
+      version: "1.0.7",
       siteName: "Sổ Tay Tri Thức",
       brandMark: "T",
       kicker: "KHO TRI THỨC CÁ NHÂN • TÀI NGUYÊN & CÔNG NGHỆ",
@@ -2003,21 +2436,59 @@
       description:
         "Nơi tôi hệ thống hóa kiến thức chuyên môn về Luật đất đai, Môi trường, Địa chất khoáng sản cùng kinh nghiệm thực tế làm chủ Windows, iOS, Android, Android TV và Nokia Symbian OS.",
       author: {
-        name: "Tên của bạn",
-        initials: "TK",
+        name: "Thánh Thơ",
+        initials: "TT",
         role: "Tài nguyên & Môi trường • Đam mê Công nghệ & Hệ điều hành",
         about:
           "Trang web này là sổ tay mở của tôi — kết nối hai niềm quan tâm lớn: kiến thức pháp lý & chuyên môn về đất đai, môi trường, địa chất khoáng sản cùng thế giới thiết bị từ Windows, iOS, Android, Android TV cho tới huyền thoại Nokia Symbian OS.",
         links: [
-          { label: "Facebook", url: "https://facebook.com/" },
-          { label: "GitHub", url: "https://github.com/" },
-          { label: "Email", url: "mailto:ban@example.com" }
+          { label: "Facebook", url: "https://www.facebook.com/phanthietcitypro/" },
+          { label: "GitHub", url: "https://github.com/thanhthovn/" },
+          { label: "Email", url: "mailto:nguyenatho94@gmail.com" }
         ]
       }
     };
 
     /* -------------------------------------------------------------------------
-       2. KHO BÀI VIẾT & KIẾN THỨC (8 CHỦ ĐỀ CHÍNH — CHỈNH SỬA / BỔ SUNG TẠI ĐÂY)
+       1B. DANH SÁCH 8 LĨNH VỰC KIẾN THỨC (HIỂN THỊ TẠI KHO KIẾN THỨC)
+       ------------------------------------------------------------------------- */
+    const DOMAINS = [
+      {
+        name: "Luật Đất đai",
+        description: "Quy hoạch, bảng giá đất, thủ tục cấp Sổ đỏ, chuyển mục đích sử dụng đất và thu hồi – bồi thường theo Luật Đất đai 2024."
+      },
+      {
+        name: "Môi trường",
+        description: "Luật Bảo vệ môi trường 2020, phân loại 4 nhóm dự án, lập ĐTM, Giấy phép môi trường và quản lý chất thải nguy hại."
+      },
+      {
+        name: "Địa chất Khoáng sản",
+        description: "Luật Địa chất và Khoáng sản 2024, phân 4 nhóm khoáng sản, thăm dò – phân cấp trữ lượng và quản lý, đóng cửa mỏ."
+      },
+      {
+        name: "Máy tính Windows",
+        description: "Quản trị hệ thống Windows, sửa lỗi bằng DISM/SFC, cài phần mềm sạch với Winget, phân vùng ổ đĩa và sao lưu."
+      },
+      {
+        name: "iOS",
+        description: "Bảo mật hệ sinh thái Apple, tối ưu pin, tự động hóa bằng Shortcuts và sao lưu/khôi phục iPhone qua IPSW."
+      },
+      {
+        name: "Android TV",
+        description: "Tối ưu Android TV & Google TV, kết nối ADB qua Wi-Fi, chọn Launcher gọn nhẹ, xuất âm thanh Passthrough và xem phim từ NAS."
+      },
+      {
+        name: "Điện thoại Android",
+        description: "Khai thác sâu Android không cần Root với ADB, Private DNS, quản lý pin/quyền riêng tư và chế độ Fastboot/Recovery."
+      },
+      {
+        name: "Nokia Symbian OS",
+        description: "Kiến trúc nhân EKA2 từ S60 đến Symbian Belle, cấu trúc SIS/SISX, phần mềm kinh điển và bảo tồn trên giả lập EKA2L1."
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       2. KHO BÀI VIẾT & KIẾN THỨC (MỖI LĨNH VỰC CÓ CÁC BÀI VIẾT RIÊNG)
        ------------------------------------------------------------------------- */
     const DEFAULT_ARTICLES = [
       {
@@ -2363,6 +2834,204 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
 - Chỉ cần nạp bộ ROM/Firmware tương ứng của dòng máy (ví dụ Nokia N95, 5320 XpressMusic hoặc 5800), cấu hình ổ đĩa ảo \`C:\` / \`E:\` và cài tệp \`.SIS\` / \`.SISX\` như trên máy thật.
 - Là công cụ vô giá giúp lưu giữ ký ức công nghệ và nghiên cứu cách các kỹ sư thập niên 2000 tối ưu phần mềm trong điều kiện phần cứng cực kỳ hạn hẹp.
         `
+      },
+      {
+        id: "chuyen-muc-dich-su-dung-dat-nong-nghiep-sang-dat-o",
+        title: "Quy trình chuyển mục đích sử dụng từ đất nông nghiệp sang đất ở theo quy định mới",
+        category: "Luật Đất đai",
+        level: "Hướng dẫn",
+        date: "2026-11-12",
+        tags: ["Chuyển mục đích", "Đất ở", "Nghĩa vụ tài chính"],
+        summary:
+          "Điều kiện căn cứ quy hoạch sử dụng đất cấp huyện, thành phần hồ sơ thực hiện và nguyên tắc tính tiền sử dụng đất chênh lệch khi lên thổ cư.",
+        content: `
+## Căn cứ cho phép chuyển mục đích sử dụng đất
+
+Theo Luật Đất đai 2024, hộ gia đình, cá nhân muốn chuyển từ đất nông nghiệp trong khu dân cư hoặc trong cùng thửa đất có đất ở sang đất ở phải căn cứ vào **quy hoạch sử dụng đất cấp huyện** (hoặc quy hoạch chung/quy hoạch phân khu đã được cơ quan có thẩm quyền phê duyệt), giúp đơn giản hóa hơn so với việc trước đây phải chờ kế hoạch sử dụng đất hằng năm cho từng trường hợp nhỏ lẻ.
+
+## Thành phần hồ sơ cơ bản
+
+1. Đơn xin chuyển mục đích sử dụng đất theo mẫu quy định.
+2. Bản gốc Giấy chứng nhận quyền sử dụng đất (Sổ đỏ / Sổ hồng).
+3. Văn bản ủy quyền (nếu thực hiện thông qua người đại diện) và giấy tờ tùy thân để đối chiếu khi nộp tại Bộ phận Một cửa / Văn phòng Đăng ký đất đai.
+
+## Nguyên tắc tính nghĩa vụ tài chính
+
+- **Tiền sử dụng đất** = Tiền sử dụng đất theo loại đất sau khi chuyển (đất ở) **trừ (-)** Tiền sử dụng đất của loại đất trước khi chuyển (đất nông nghiệp), tính theo **Bảng giá đất** tại thời điểm có quyết định cho phép chuyển mục đích.
+- Ngoài tiền sử dụng đất, người sử dụng đất cần lưu ý lệ phí trước bạ, lệ phí cấp Giấy chứng nhận và phí thẩm định hồ sơ (theo mức thu HĐND cấp tỉnh).
+        `
+      },
+      {
+        id: "quan-ly-chat-thai-nguy-hai-ctnh-co-so-san-xuat",
+        title: "Phân loại và quản lý Chất thải nguy hại (CTNH) tại cơ sở theo Thông tư 02/2022/TT-BTNMT",
+        category: "Môi trường",
+        level: "Hướng dẫn",
+        date: "2026-11-08",
+        tags: ["CTNH", "TT 02/2022/TT-BTNMT", "Quản lý chất thải"],
+        summary:
+          "Cách nhận diện mã chất thải nguy hại phổ biến, tiêu chuẩn kho lưu giữ tạm thời, chứng từ bàn giao và lưu ý khi lập báo cáo công tác bảo vệ môi trường.",
+        content: `
+## Nhận diện đúng Chất thải nguy hại tại cơ sở
+
+Nhiều cơ sở nhỏ bỏ sót các nguồn CTNH quen thuộc như: **bóng đèn huỳnh quang thải, pin/ắc quy chì thải, giẻ lau dính dầu mỡ/hóa chất, bao bì cứng chứa dung môi, dầu động cơ thải và hộp mực in thải**.
+
+## 4 yêu cầu bắt buộc đối với Chủ nguồn thải CTNH
+
+1. **Phân loại & dán nhãn đúng mã CTNH**: Không trộn lẫn CTNH với chất thải rắn sinh hoạt hoặc chất thải công nghiệp thông thường; mỗi thùng chứa phải có dấu hiệu cảnh báo theo tiêu chuẩn Việt Nam.
+2. **Kho lưu giữ đạt chuẩn**: Có mái che, nền chống thấm, rãnh thu gom phòng sự cố tràn đổ và biển cảnh báo rõ ràng. Thời gian lưu giữ thông thường không quá **01 năm** kể từ thời điểm phát sinh.
+3. **Chuyển giao đúng đơn vị có giấy phép**: Chỉ ký hợp đồng với đơn vị có Giấy phép môi trường chức năng vận chuyển & xử lý đúng mã CTNH tương ứng, lưu giữ đầy đủ **Chứng từ CTNH**.
+4. **Báo cáo định kỳ**: Tổng hợp khối lượng phát sinh và chuyển giao trong Báo cáo công tác bảo vệ môi trường hằng năm.
+        `
+      },
+      {
+        id: "phan-cap-tru-luong-khoang-san-va-qa-qc-tham-do",
+        title: "Phân cấp tài nguyên – trữ lượng khoáng sản rắn & Kiểm soát chất lượng mẫu (QA/QC)",
+        category: "Địa chất Khoáng sản",
+        level: "Ghi chú nhanh",
+        date: "2026-11-02",
+        tags: ["Trữ lượng khoáng sản", "Thăm dò địa chất", "QA/QC"],
+        summary:
+          "Cách đọc ký hiệu cấp trữ lượng 111, 121, 122, 222 và 333 trong báo cáo thăm dò khoáng sản rắn cùng quy trình kiểm tra mẫu nội kiểm – ngoại kiểm.",
+        content: `
+## Ý nghĩa 3 chữ số trong hệ thống phân cấp trữ lượng (UNFC / Việt Nam)
+
+Mỗi cấp tài nguyên – trữ lượng được biểu diễn bằng 3 chữ số tương ứng 3 trục đánh giá: **Hiệu quả kinh tế (1–3)**, **Mức độ nghiên cứu khả thi (1–3)** và **Mức độ tin cậy địa chất (1–4)**.
+
+| Ký hiệu | Ý nghĩa chuyên môn | Ứng dụng thực tế |
+| --- | --- | --- |
+| **111 / 121** | Trữ lượng chắc chắn, độ tin cậy địa chất cao nhất | Cơ sở lập thiết kế khai thác chi tiết những năm đầu |
+| **122** | Trữ lượng tin cậy, mạng lưới công trình thưa hơn cấp 121 | Phục vụ lập dự án đầu tư khai thác mỏ |
+| **333** | Tài nguyên dự tính (độ tin cậy địa chất trung bình – thấp) | Định hướng khoanh vùng thăm dò nâng cấp trữ lượng |
+
+## Kiểm soát chất lượng mẫu (QA/QC) trong thăm dò
+
+Để số liệu hàm lượng khoáng sản được Hội đồng đánh giá trữ lượng khoáng sản quốc gia hoặc cấp tỉnh chấp thuận, cần thực hiện nghiêm:
+- **Tỉ lệ lấy mẫu lõi khoan**: Đảm bảo tỉ lệ thu hồi mẫu lõi đạt yêu cầu kỹ thuật qua thân quặng.
+- **Mẫu nội kiểm & ngoại kiểm**: Gửi tối thiểu 5–10% mẫu kiểm tra chéo giữa phòng thí nghiệm chính và phòng thí nghiệm độc lập đạt chuẩn VILAS/LAS-XD để đánh giá sai số ngẫu nhiên và sai số hệ thống.
+        `
+      },
+      {
+        id: "windows-gpt-uefi-phan-vung-va-sao-luu-3-2-1",
+        title: "Chuẩn ổ đĩa GPT/UEFI, quản lý phân vùng và chiến lược sao lưu Windows 3-2-1",
+        category: "Máy tính Windows",
+        level: "Ghi chú nhanh",
+        date: "2026-10-29",
+        tags: ["GPT", "UEFI", "Backup", "BitLocker"],
+        summary:
+          "Vì sao Windows 11 yêu cầu GPT + UEFI + Secure Boot, cách chuyển đổi MBR sang GPT không mất dữ liệu bằng mbr2gpt và quy tắc sao lưu dữ liệu an toàn.",
+        content: `
+## GPT + UEFI so với MBR + Legacy BIOS
+
+- **MBR (Master Boot Record)**: Giới hạn tối đa 4 phân vùng chính và ổ cứng tối đa 2TB.
+- **GPT (GUID Partition Table)**: Hỗ trợ ổ cứng dung lượng lớn, cho phép tạo tối đa 128 phân vùng, có bản sao dự phòng bảng phân vùng và hỗ trợ **Secure Boot** trên Windows 11.
+
+\`\`\`powershell
+# Kiểm tra ổ đĩa hiện tại có thể chuyển từ MBR sang GPT không (chạy quyền Admin)
+mbr2gpt /validate /allowFullOS
+\`\`\`
+
+## Nguyên tắc sao lưu 3-2-1 cho dữ liệu công việc
+
+1. **3 bản sao** dữ liệu quan trọng (1 bản chính đang làm việc + 2 bản dự phòng).
+2. **2 loại phương tiện lưu trữ khác nhau** (ví dụ: ổ SSD trong máy + ổ cứng di động HDD rời hoặc NAS).
+3. **1 bản lưu ngoài vị trí vật lý** (lưu trên đám mây có bật xác thực 2 lớp như OneDrive/Google Drive để phòng mất máy, cháy nổ hoặc ransomware).
+        `
+      },
+      {
+        id: "ios-sao-luu-ma-hoa-va-khoi-phuc-ipsw",
+        title: "Sao lưu mã hóa iPhone, khôi phục bằng file IPSW và phân biệt Recovery Mode vs DFU Mode",
+        category: "iOS",
+        level: "Ghi chú nhanh",
+        date: "2026-10-20",
+        tags: ["IPSW", "DFU Mode", "Backup", "iTunes"],
+        summary:
+          "Cách tạo bản sao lưu cục bộ có mã hóa giữ nguyên dữ liệu sức khỏe & mật khẩu Wi-Fi, cũng như quy trình cứu iPhone khi lỗi phần mềm hoặc treo logo Apple.",
+        content: `
+## Vì sao nên chọn "Encrypt local backup" khi sao lưu iPhone vào máy tính?
+
+Khi sao lưu qua Finder (macOS) hoặc Apple Devices / iTunes (Windows), nếu tick chọn **Mã hóa bản sao lưu cục bộ**, bản sao lưu sẽ giữ lại đầy đủ: mật khẩu đã lưu, lịch sử Wi-Fi, dữ liệu Sức khỏe (Health) và phiên đăng nhập nhiều ứng dụng — giúp khi sang máy mới tiết kiệm hàng giờ thiết lập lại.
+
+## Phân biệt Recovery Mode và DFU Mode khi cứu máy
+
+| Chế độ | Đặc điểm màn hình | Khi nào nên sử dụng? |
+| --- | --- | --- |
+| **Recovery Mode** | Hiện biểu tượng dây cáp cắm vào máy tính | Máy treo logo Apple, lỗi sau khi cập nhật OTA nhưng iBoot vẫn hoạt động. |
+| **DFU Mode** | Màn hình **đen hoàn toàn** nhưng máy tính vẫn nhận thiết bị | Khôi phục sạch sâu nhất từ cấp bootloader khi Recovery Mode không xử lý được. |
+
+> Trước khi restore bằng tệp \`.ipsw\` tải thủ công, luôn kiểm tra phiên bản iOS đó còn được Apple mở khóa ký số (Signed) hay không để tránh lỗi 3194.
+        `
+      },
+      {
+        id: "android-tv-xem-phim-qua-mang-lan-smb-nas",
+        title: "Thiết lập chia sẻ thư mục SMB từ máy tính Windows/NAS để xem phim 4K trên Android TV",
+        category: "Android TV",
+        level: "Ghi chú nhanh",
+        date: "2026-10-11",
+        tags: ["SMB", "NAS", "Kodi", "Nova Player", "LAN"],
+        summary:
+          "Không cần chép phim ra USB mỗi lần xem: hướng dẫn cấu hình chia sẻ thư mục nội bộ SMBv2/v3 trên Windows, gán IP cố định và kết nối mượt trên Android TV.",
+        content: `
+## Lợi ích của việc phát phim qua mạng nội bộ (SMB / NFS)
+
+Thay vì rút cắm USB hay ổ cứng di động liên tục (dễ hỏng cổng USB TV và vướng định dạng FAT32/NTFS), chia sẻ thư mục phim qua mạng LAN giúp Android TV đọc trực tiếp tệp 4K dung lượng 30–60GB với tốc độ ổn định.
+
+## 3 bước thiết lập nhanh và ổn định
+
+1. **Gán IP tĩnh (DHCP Reservation)** cho máy tính Windows hoặc NAS trong trang quản trị Router (ví dụ cố định \`192.168.1.10\`) để đường dẫn không bị đổi sau mỗi lần mất điện.
+2. **Tạo tài khoản chia sẻ riêng trên Windows** (không dùng tài khoản trống mật khẩu) và cấp quyền *Read* cho thư mục chứa phim trong *Properties → Sharing → Advanced Sharing*.
+3. **Thêm nguồn mạng trên TV**: Trong **Nova Video Player** hoặc **Kodi**, chọn *Thêm nguồn mạng → SMB*, nhập địa chỉ IP \`192.168.1.10\`, tên đăng nhập và mật khẩu. Từ đây ứng dụng sẽ tự tải ảnh bìa, tóm tắt phim và hỗ trợ tìm phụ đề tiếng Việt trực tiếp.
+        `
+      },
+      {
+        id: "dien-thoai-android-fastboot-recovery-va-kiem-tra-pin",
+        title: "Phân biệt Bootloader, Fastboot, Recovery và cách kiểm tra sức khỏe pin Android bằng ADB",
+        category: "Điện thoại Android",
+        level: "Ghi chú nhanh",
+        date: "2026-09-28",
+        tags: ["Fastboot", "Recovery", "Battery", "ADB"],
+        summary:
+          "Hiểu rõ các chế độ khởi động đặc biệt trên điện thoại Android để tự xử lý khi máy lỗi hệ thống và dùng lệnh dumpsys xem thông số pin chi tiết.",
+        content: `
+## Ba phân vùng khởi động cốt lõi trên Android
+
+- **Recovery Mode**: Môi trường độc lập để xóa bộ nhớ đệm (Wipe Cache), cập nhật gói OTA qua \`adb sideload\` hoặc khôi phục cài đặt gốc khi máy không vào được giao diện chính.
+- **Fastboot / Bootloader Mode**: Giao diện cấp thấp cho phép kiểm tra trạng thái khóa bootloader, nạp lại phân vùng hệ thống (\`boot\`, \`recovery\`, \`system\`) từ máy tính.
+- **Safe Mode (Chế độ an toàn)**: Khởi động Android chỉ với ứng dụng hệ thống — cực kỳ hữu ích để xác định xem tình trạng nóng máy, quảng cáo pop-up hay treo máy có phải do một ứng dụng bên thứ ba gây ra hay không.
+
+## Đọc thông số pin trực tiếp qua ADB
+
+\`\`\`bash
+# Xem mức pin, điện áp, nhiệt độ và số chu kỳ sạc (tùy thiết bị hỗ trợ)
+adb shell dumpsys battery
+\`\`\`
+
+Kiểm tra trường \`temperature\` (chia 10 ra độ C) và \`charge counter\` giúp đánh giá nhanh tình trạng pin thực tế mà không cần cài ứng dụng đo pin chứa quảng cáo.
+        `
+      },
+      {
+        id: "nokia-symbian-bo-phan-mem-huyen-thoai-s60-belle",
+        title: "Bộ phần mềm kinh điển nên có trên Nokia Symbian S60v3, S60v5 và Symbian Belle",
+        category: "Nokia Symbian OS",
+        level: "Ghi chú nhanh",
+        date: "2026-09-14",
+        tags: ["X-plore", "JBak TaskMan", "CorePlayer", "ROMPatcher+", "Nokia"],
+        summary:
+          "Tổng hợp những ứng dụng từng làm nên sức mạnh vượt thời đại của Nokia Symbian — từ quản trị tệp hệ thống, quản lý đa nhiệm cho tới trình phát đa phương tiện.",
+        content: `
+## Những ứng dụng làm nên tên tuổi hệ sinh thái Symbian
+
+Một trong những lý do cộng đồng yêu công nghệ vẫn nhớ đến Nokia N95, E71, E72 hay Nokia N8 là kho phần mềm native viết bằng C++ siêu nhẹ nhưng cực kỳ giàu tính năng:
+
+| Ứng dụng | Chức năng nổi bật | Dòng máy tương thích |
+| --- | --- | --- |
+| **X-plore (Lonely Cat Games)** | Quản lý tệp hai ngăn, giải nén ZIP/RAR, xem mã Hex, truy cập thư mục hệ thống \`C:\\Sys\` | S60v2, S60v3, S60v5, Symbian^3 / Belle |
+| **JBak TaskMan** | Trình quản lý đa nhiệm thay thế phím Menu, xem dung lượng RAM trống, tự đóng app nền | S60v3, S60v5, Symbian^3 |
+| **CorePlayer / LCG Jukebox** | Phát đa dạng định dạng video/nhạc chất lượng cao mượt mà trên CPU ARM11 | S60v3, S60v5 |
+| **ROMPatcher+** | Nạp các bản vá hệ thống (\`Open4All\`, \`InstallServer\`) mà không cần sửa ROM gốc | S60v3, S60v5, Anna / Belle |
+| **Opera Mini (bản cộng đồng TLS)** | Nén dữ liệu qua máy chủ proxy giúp duyệt web nhẹ nhàng trên máy cổ | Hỗ trợ rộng từ Java J2ME đến Symbian |
+
+> Khi sưu tầm kho tệp \`.SIS\` / \`.SISX\`, nên phân thư mục rõ theo từng đời nền tảng (\`S60v2\`, \`S60v3_FP1_FP2\`, \`S60v5\`, \`Symbian3_Belle\`) để tránh lỗi tương thích màn hình và thư viện Qt.
+        `
       }
     ];
 
@@ -2510,8 +3179,9 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
     };
 
     const state = {
+      activeTab: "kien-thuc",
       search: "",
-      category: "Tất cả",
+      activeDomain: null,
       sort: "newest",
       view: "list",
       onlySaved: false,
@@ -2637,8 +3307,8 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
           const cb = codeBlocks[Number(cbMatch[1])];
           out.push(
             `<div class="code-block-wrap">` +
-              `<div class="code-block-head"><span>${escapeHTML(cb.lang)}</span><button type="button" class="copy-code-btn" data-copy-code="${cbMatch[1]}">Sao chép</button></div>` +
-              `<pre><code>${escapeHTML(cb.code)}</code></pre>` +
+            `<div class="code-block-head"><span>${escapeHTML(cb.lang)}</span><button type="button" class="copy-code-btn" data-copy-code="${cbMatch[1]}">Sao chép</button></div>` +
+            `<pre><code>${escapeHTML(cb.code)}</code></pre>` +
             `</div>`
           );
           i++;
@@ -2769,9 +3439,6 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
       document.title = `${SITE_CONFIG.siteName} — ${SITE_CONFIG.author.name}`;
       document.getElementById("brandMark").textContent = SITE_CONFIG.brandMark;
       document.getElementById("brandName").textContent = SITE_CONFIG.siteName;
-      document.getElementById("heroKicker").textContent = SITE_CONFIG.kicker;
-      document.getElementById("heroHeadline").textContent = SITE_CONFIG.headline;
-      document.getElementById("heroDesc").textContent = SITE_CONFIG.description;
       document.getElementById("authorAvatar").textContent = SITE_CONFIG.author.initials;
       document.getElementById("authorName").textContent = SITE_CONFIG.author.name;
       document.getElementById("authorRole").textContent = SITE_CONFIG.author.role;
@@ -2779,93 +3446,102 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
 
       const year = new Date().getFullYear();
       document.getElementById("footerCopyright").textContent = `© ${year} ${SITE_CONFIG.author.name} — ${SITE_CONFIG.siteName}`;
+      document.getElementById("siteVersion").textContent = `Version ${SITE_CONFIG.version}`;
       document.getElementById("footerLinks").innerHTML = SITE_CONFIG.author.links
         .map((l) => `<a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)}</a>`)
         .join("");
     }
 
+    function switchTab(tabId, pushHash = true) {
+      const valid = ["kien-thuc", "tai-nguyen", "gioi-thieu"];
+      const next = valid.includes(tabId) ? tabId : "kien-thuc";
+      state.activeTab = next;
+
+      document.querySelectorAll(".app-page").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === next);
+      });
+      document.querySelectorAll("#mainNav a").forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("data-tab") === next);
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (pushHash) {
+        history.pushState({ tab: next }, "", `#${next}`);
+      }
+    }
+
+    function getDomainsList() {
+      const articles = getAllArticles();
+      const map = new Map();
+      DOMAINS.forEach((d) => {
+        map.set(d.name, {
+          name: d.name,
+          slug: slugify(d.name),
+          description: d.description || "",
+          count: 0
+        });
+      });
+      articles.forEach((a) => {
+        if (!map.has(a.category)) {
+          map.set(a.category, {
+            name: a.category,
+            slug: slugify(a.category),
+            description: `Các bài viết và ghi chú cá nhân thuộc lĩnh vực ${a.category}.`,
+            count: 0
+          });
+        }
+        map.get(a.category).count += 1;
+      });
+      return Array.from(map.values());
+    }
+
     function renderStats() {
       const articles = getAllArticles();
-      const topics = new Set(articles.map((a) => a.category));
+      const domains = getDomainsList();
       document.getElementById("statArticles").textContent = articles.length;
-      document.getElementById("statTopics").textContent = topics.size;
+      document.getElementById("statTopics").textContent = domains.length;
       document.getElementById("statResources").textContent = RESOURCES.length;
       document.getElementById("savedCount").textContent = state.bookmarks.length;
     }
 
     /* =========================================================================
-       FEATURED ARTICLE
+       KNOWLEDGE ARCHIVE (LEVEL 1: DOMAINS DIRECTORY -> LEVEL 2: ARTICLES)
        ========================================================================= */
-    function renderFeatured() {
-      const articles = getAllArticles();
-      const featured = articles.find((a) => a.featured) || articles[0];
-      if (!featured) return;
+    function openDomain(domainName, pushHash = true) {
+      switchTab("kien-thuc", false);
+      state.activeDomain = domainName;
+      state.onlySaved = false;
+      state.search = "";
+      document.getElementById("articleSearchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.remove("visible");
+      document.getElementById("savedFilterBtn").classList.remove("active");
+      renderArticles();
 
-      const mins = estimateReadingMinutes(featured.content);
-      document.getElementById("featuredUpdated").textContent = `Cập nhật ${formatDateVN(featured.date)}`;
-
-      const highlights = featured.highlights && featured.highlights.length
-        ? featured.highlights
-        : featured.tags.map((t) => `Chủ đề liên quan: #${t}`);
-
-      document.getElementById("featuredContainer").innerHTML = `
-        <article class="featured-card" data-open-article="${escapeHTML(featured.id)}" tabindex="0">
-          <div>
-            <div class="article-meta-row">
-              <span class="category-badge">${escapeHTML(featured.category)}</span>
-              <span class="level-badge">${escapeHTML(featured.level || "Chuyên sâu")}</span>
-              <span>•</span>
-              <span>${mins} phút đọc</span>
-            </div>
-            <h3 class="featured-title">${escapeHTML(featured.title)}</h3>
-            <p class="featured-excerpt">${escapeHTML(featured.summary)}</p>
-            <span class="read-more-link">
-              Đọc toàn bộ bài viết
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </div>
-          <div class="featured-highlights">
-            <div>
-              <div class="highlights-label">Điểm cốt lõi trong bài</div>
-              <ul class="highlights-list">
-                ${highlights.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}
-              </ul>
-            </div>
-            <div class="tag-list">
-              ${featured.tags.map((t) => `<span class="tag">#${escapeHTML(t)}</span>`).join("")}
-            </div>
-          </div>
-        </article>
-      `;
+      if (pushHash) {
+        history.pushState({ domain: domainName }, "", `#linh-vuc/${encodeURIComponent(slugify(domainName))}`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* =========================================================================
-       KNOWLEDGE ARCHIVE (FILTERING, SORTING, LIST & GRID VIEWS)
-       ========================================================================= */
-    function renderCategoryPills() {
-      const articles = getAllArticles();
-      const counts = { "Tất cả": articles.length };
-      articles.forEach((a) => {
-        counts[a.category] = (counts[a.category] || 0) + 1;
-      });
+    function closeDomain(pushHash = true) {
+      state.activeDomain = null;
+      state.onlySaved = false;
+      state.search = "";
+      document.getElementById("articleSearchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.remove("visible");
+      document.getElementById("savedFilterBtn").classList.remove("active");
+      renderArticles();
 
-      const container = document.getElementById("categoryPills");
-      container.innerHTML = Object.entries(counts)
-        .map(
-          ([cat, count]) => `
-          <button class="pill ${state.category === cat ? "active" : ""}" data-category="${escapeHTML(cat)}">
-            <span>${escapeHTML(cat)}</span>
-            <span class="pill-count">${count}</span>
-          </button>`
-        )
-        .join("");
+      if (pushHash && location.hash.startsWith("#linh-vuc/")) {
+        history.pushState({}, "", "#kien-thuc");
+      }
     }
 
     function getFilteredArticles() {
       const q = state.search.trim().toLowerCase();
       let list = getAllArticles().filter((a) => {
         if (state.onlySaved && !state.bookmarks.includes(a.id)) return false;
-        if (state.category !== "Tất cả" && a.category !== state.category) return false;
+        if (state.activeDomain && a.category !== state.activeDomain) return false;
         if (!q) return true;
         const haystack = [a.title, a.summary, a.category, ...(a.tags || []), a.content].join(" ").toLowerCase();
         return haystack.includes(q);
@@ -2890,26 +3566,120 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
 
     function renderArticles() {
       const container = document.getElementById("articlesContainer");
+      const detailHeader = document.getElementById("domainDetailHeader");
+      const viewControls = document.getElementById("articleViewControls");
+      const subtitleEl = document.getElementById("archiveSubtitle");
+      const searchInput = document.getElementById("articleSearchInput");
+
+      const isDomainsOverview = !state.activeDomain && !state.search.trim() && !state.onlySaved;
+
+      // CẤP 1: CHỈ HIỂN THỊ TÊN CÁC LĨNH VỰC
+      if (isDomainsOverview) {
+        detailHeader.style.display = "none";
+        detailHeader.innerHTML = "";
+        viewControls.style.display = "none";
+        subtitleEl.textContent = "Chọn một lĩnh vực bên dưới để xem danh sách các bài viết riêng cho lĩnh vực đó.";
+        searchInput.placeholder = "Tìm nhanh bài viết hoặc lĩnh vực (vd: Luật Đất đai, ĐTM, Windows, Symbian)...";
+
+        const domains = getDomainsList();
+        const macFolderSVG = (i) => `<svg class="mac-folder-icon" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M4 10.5C4 8.567 5.567 7 7.5 7H14.1C15.05 7 15.95 7.42 16.56 8.15L18.1 10H28.5C30.433 10 32 11.567 32 13.5V26.5C32 28.433 30.433 30 28.5 30H7.5C5.567 30 4 28.433 4 26.5V10.5Z" fill="url(#macFolderBack${i})" />
+          <path d="M4 13.5C4 12.119 5.119 11 6.5 11H29.5C30.881 11 32 12.119 32 13.5V26.5C32 28.433 30.433 30 28.5 30H7.5C5.567 30 4 28.433 4 26.5V13.5Z" fill="url(#macFolderFront${i})" />
+          <defs>
+            <linearGradient id="macFolderBack${i}" x1="18" y1="7" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5AC8FA"/>
+              <stop offset="1" stop-color="#007AFF"/>
+            </linearGradient>
+            <linearGradient id="macFolderFront${i}" x1="18" y1="11" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#70D7FF"/>
+              <stop offset="1" stop-color="#0A84FF"/>
+            </linearGradient>
+          </defs>
+        </svg>`;
+        container.innerHTML = `<div class="domains-grid">${domains
+          .map((d, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            return `
+              <button type="button" class="domain-card" data-open-domain="${escapeHTML(d.name)}">
+                <div>
+                  <div class="domain-card-top">
+                    <div class="domain-icon-wrap">
+                      ${macFolderSVG(idx)}
+                      <span class="domain-index">${num}</span>
+                    </div>
+                    <span class="domain-count">${d.count} bài viết</span>
+                  </div>
+                  <h3 class="domain-card-title" style="margin-top:14px;">${escapeHTML(d.name)}</h3>
+                </div>
+                <div class="domain-card-footer">
+                  <span>Mở thư mục</span>
+                  <svg class="domain-card-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </div>
+              </button>
+            `;
+          })
+          .join("")}</div>`;
+        return;
+      }
+
+      // CẤP 2: HIỂN THỊ BÀI VIẾT TRONG LĨNH VỰC ĐÃ CHỌN (HOẶC KẾT QUẢ TÌM KIẾM / ĐÃ LƯU)
+      viewControls.style.display = "flex";
+      detailHeader.style.display = "block";
+
+      if (state.activeDomain) {
+        const domainMeta = getDomainsList().find((d) => d.name === state.activeDomain);
+        const count = domainMeta ? domainMeta.count : 0;
+        subtitleEl.textContent = `Đang xem các bài viết thuộc lĩnh vực ${state.activeDomain}.`;
+        searchInput.placeholder = `Tìm bài viết trong lĩnh vực ${state.activeDomain}...`;
+
+        detailHeader.innerHTML = `
+          <div class="domain-detail-bar">
+            <div>
+              <button type="button" class="domain-breadcrumb" data-back-domains="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                Quay lại danh sách lĩnh vực
+              </button>
+              <h3 class="domain-detail-title">${escapeHTML(state.activeDomain)}</h3>
+              <p class="domain-detail-desc">${escapeHTML(domainMeta ? domainMeta.description : "")}</p>
+            </div>
+            <div class="domain-detail-actions">
+              <span class="level-badge" style="padding:6px 12px;">${count} bài viết</span>
+              <button type="button" class="icon-btn primary" data-compose-domain="${escapeHTML(state.activeDomain)}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                Thêm bài vào lĩnh vực này
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const modeTitle = state.onlySaved
+          ? "Bài viết đã đánh dấu lưu"
+          : `Kết quả tìm kiếm cho "${state.search.trim()}"`;
+        subtitleEl.textContent = "Đang lọc trên toàn bộ các lĩnh vực.";
+        detailHeader.innerHTML = `
+          <div class="domain-detail-bar">
+            <div>
+              <button type="button" class="domain-breadcrumb" data-back-domains="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                Quay lại danh sách lĩnh vực
+              </button>
+              <h3 class="domain-detail-title">${escapeHTML(modeTitle)}</h3>
+            </div>
+          </div>
+        `;
+      }
+
       const list = getFilteredArticles();
 
       if (list.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
             <h3>Không tìm thấy bài viết phù hợp</h3>
-            <p style="margin:0 0 16px;">Thử đổi từ khóa tìm kiếm hoặc chuyển về danh mục <strong>Tất cả</strong>.</p>
-            <button class="icon-btn" id="resetFiltersBtn">Đặt lại bộ lọc</button>
+            <p style="margin:0 0 16px;">Thử đổi từ khóa tìm kiếm hoặc quay lại danh sách tất cả lĩnh vực.</p>
+            <button class="icon-btn" id="resetFiltersBtn">Quay lại danh sách lĩnh vực</button>
           </div>
         `;
-        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-          state.search = "";
-          state.category = "Tất cả";
-          state.onlySaved = false;
-          document.getElementById("articleSearchInput").value = "";
-          document.getElementById("clearSearchBtn").classList.remove("visible");
-          document.getElementById("savedFilterBtn").classList.remove("active");
-          renderCategoryPills();
-          renderArticles();
-        });
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => closeDomain(true));
         return;
       }
 
@@ -2933,7 +3703,7 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
                   </div>
                 </div>
                 <div class="article-row-right">
-                  <span class="category-badge">${escapeHTML(a.category)}</span>
+                  <span class="level-badge">${escapeHTML(a.level || "Ghi chú")}</span>
                   <button class="bookmark-mini ${saved ? "saved" : ""}" data-toggle-bookmark="${escapeHTML(a.id)}" title="${saved ? "Bỏ đánh dấu" : "Đánh dấu để đọc lại"}">
                     ${bookmarkSVG(saved)}
                   </button>
@@ -3129,7 +3899,10 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
       state.activeArticleId = null;
 
       if (updateHash && location.hash.startsWith("#bai-viet/")) {
-        history.pushState({}, "", "#kien-thuc");
+        const backHash = state.activeDomain
+          ? `#linh-vuc/${encodeURIComponent(slugify(state.activeDomain))}`
+          : "#kien-thuc";
+        history.pushState({}, "", backHash);
       }
     }
 
@@ -3175,6 +3948,10 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
 
     function renderCmdResults(query) {
       const q = query.trim().toLowerCase();
+      const domains = getDomainsList().filter((d) => {
+        if (!q) return true;
+        return [d.name, d.description].join(" ").toLowerCase().includes(q);
+      });
       const articles = getAllArticles().filter((a) => {
         if (!q) return true;
         return [a.title, a.summary, a.category, ...(a.tags || [])].join(" ").toLowerCase().includes(q);
@@ -3185,6 +3962,21 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
       });
 
       const parts = [];
+      if (domains.length > 0) {
+        parts.push(`<div class="cmd-group-label">Lĩnh vực kiến thức (${domains.length})</div>`);
+        domains.slice(0, 8).forEach((d) => {
+          parts.push(`
+            <div class="cmd-item" data-cmd-domain="${escapeHTML(d.name)}">
+              <div>
+                <div class="cmd-item-title">${escapeHTML(d.name)}</div>
+                <div class="cmd-item-sub">${d.count} bài viết</div>
+              </div>
+              <span class="kbd">Mở</span>
+            </div>
+          `);
+        });
+      }
+
       if (articles.length > 0) {
         parts.push(`<div class="cmd-group-label">Bài viết kiến thức (${articles.length})</div>`);
         articles.slice(0, 6).forEach((a) => {
@@ -3201,7 +3993,7 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
       }
 
       if (resources.length > 0) {
-        parts.push(`<div class="cmd-group-label">Sách &amp; Công cụ (${resources.length})</div>`);
+        parts.push(`<div class="cmd-group-label">Sách &amp; Tài liệu (${resources.length})</div>`);
         resources.slice(0, 5).forEach((r) => {
           parts.push(`
             <a class="cmd-item" href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer">
@@ -3225,7 +4017,13 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
     /* =========================================================================
        NOTE COMPOSER (+ VIẾT GHI CHÚ)
        ========================================================================= */
-    function openComposerModal() {
+    function openComposerModal(prefillCategory = "") {
+      const catInput = document.getElementById("noteCategory");
+      if (prefillCategory) {
+        catInput.value = prefillCategory;
+      } else if (state.activeDomain) {
+        catInput.value = state.activeDomain;
+      }
       document.getElementById("composerModal").classList.add("open");
       setTimeout(() => document.getElementById("noteTitle").focus(), 20);
     }
@@ -3312,15 +4110,6 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
         renderArticles();
       });
 
-      // Category pills delegation
-      document.getElementById("categoryPills").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-category]");
-        if (!btn) return;
-        state.category = btn.getAttribute("data-category");
-        renderCategoryPills();
-        renderArticles();
-      });
-
       // Resource tabs delegation
       document.getElementById("resourceTabs").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-resource-tab]");
@@ -3329,12 +4118,37 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
         renderResources();
       });
 
-      // Open article & Bookmark click delegation
+      // Open domain, open article & Bookmark click delegation
       document.addEventListener("click", (e) => {
         const bmBtn = e.target.closest("[data-toggle-bookmark]");
         if (bmBtn) {
           e.stopPropagation();
           toggleBookmark(bmBtn.getAttribute("data-toggle-bookmark"));
+          return;
+        }
+
+        const backDomainsBtn = e.target.closest("[data-back-domains]");
+        if (backDomainsBtn) {
+          closeDomain(true);
+          return;
+        }
+
+        const composeDomainBtn = e.target.closest("[data-compose-domain]");
+        if (composeDomainBtn) {
+          openComposerModal(composeDomainBtn.getAttribute("data-compose-domain"));
+          return;
+        }
+
+        const openDomainBtn = e.target.closest("[data-open-domain]");
+        if (openDomainBtn) {
+          openDomain(openDomainBtn.getAttribute("data-open-domain"), true);
+          return;
+        }
+
+        const cmdDomain = e.target.closest("[data-cmd-domain]");
+        if (cmdDomain) {
+          closeSearchModal();
+          openDomain(cmdDomain.getAttribute("data-cmd-domain"), true);
           return;
         }
 
@@ -3373,8 +4187,25 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
         }
       });
 
-      // Reader controls
+      // Reader controls & macOS red close dots + Segmented Control tab switching
       document.getElementById("closeReaderBtn").addEventListener("click", () => closeArticle(true));
+      document.getElementById("readerRedDot").addEventListener("click", () => closeArticle(true));
+      document.getElementById("composerRedDot").addEventListener("click", closeComposerModal);
+      document.getElementById("brandLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab("kien-thuc", false);
+        closeDomain(true);
+      });
+      document.getElementById("mainNav").addEventListener("click", (e) => {
+        const link = e.target.closest("a[data-tab]");
+        if (!link) return;
+        e.preventDefault();
+        const tab = link.getAttribute("data-tab");
+        if (tab === "kien-thuc" && state.activeDomain) {
+          closeDomain(false);
+        }
+        switchTab(tab, true);
+      });
       document.getElementById("readerBookmarkBtn").addEventListener("click", () => {
         if (state.activeArticleId) toggleBookmark(state.activeArticleId);
       });
@@ -3416,7 +4247,7 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
       });
 
       // Composer modal
-      document.getElementById("openComposerBtn").addEventListener("click", openComposerModal);
+      document.getElementById("openComposerBtn").addEventListener("click", () => openComposerModal());
       document.getElementById("closeComposerBtn").addEventListener("click", closeComposerModal);
       document.getElementById("composerModal").addEventListener("click", (e) => {
         if (e.target.id === "composerModal") closeComposerModal();
@@ -3430,6 +4261,8 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
         saveJSON(STORAGE_KEYS.customArticles, state.customArticles);
         e.target.reset();
         closeComposerModal();
+        switchTab("kien-thuc", false);
+        state.activeDomain = article.category;
         renderAll();
         showToast("Đã lưu ghi chú mới!");
         openArticle(article.id);
@@ -3478,15 +4311,32 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
         if (id && state.activeArticleId !== id) {
           openArticle(id, false);
         }
-      } else if (state.activeArticleId) {
-        closeArticle(false);
+      } else if (hash.startsWith("#linh-vuc/")) {
+        if (state.activeArticleId) closeArticle(false);
+        const slug = decodeURIComponent(hash.replace("#linh-vuc/", ""));
+        const match = getDomainsList().find((d) => d.slug === slug);
+        if (match) {
+          openDomain(match.name, false);
+        } else {
+          switchTab("kien-thuc", false);
+        }
+      } else if (hash === "#tai-nguyen") {
+        if (state.activeArticleId) closeArticle(false);
+        switchTab("tai-nguyen", false);
+      } else if (hash === "#gioi-thieu") {
+        if (state.activeArticleId) closeArticle(false);
+        switchTab("gioi-thieu", false);
+      } else {
+        if (state.activeArticleId) closeArticle(false);
+        switchTab("kien-thuc", false);
+        if (state.activeDomain) {
+          closeDomain(false);
+        }
       }
     }
 
     function renderAll() {
       renderStats();
-      renderFeatured();
-      renderCategoryPills();
       renderArticles();
       renderResources();
     }
@@ -3500,5 +4350,5 @@ Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã ng
     handleHashRoute();
   </script>
 </body>
+
 </html>
- 
