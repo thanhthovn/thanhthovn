@@ -1,0 +1,3503 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Tri Thức — Tài Nguyên, Môi Trường &amp; Công Nghệ</title>
+  <meta name="description" content="Trang web cá nhân lưu giữ kiến thức về Luật đất đai, Môi trường, Địa chất khoáng sản cùng hệ sinh thái Windows, iOS, Android, Android TV và Nokia Symbian OS." />
+
+  <!-- Editorial Typography: Lora (Serif) + Be Vietnam Pro (Sans) + JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM — WARM EDITORIAL (LIGHT & DARK)
+       ========================================================================= */
+    :root {
+      --bg: #FAF8F5;
+      --bg-subtle: #F2EEE8;
+      --surface: #FFFFFF;
+      --surface-hover: #FBF9F6;
+      --ink: #1A1918;
+      --ink-secondary: #524E48;
+      --ink-muted: #7C766E;
+      --border: #E5DFD5;
+      --border-strong: #D2C9BC;
+      --accent: #B4432C;
+      --accent-hover: #963420;
+      --accent-soft: rgba(180, 67, 44, 0.09);
+      --tag-bg: #EFEAE2;
+      --tag-ink: #4A4640;
+      --code-bg: #1F1E1C;
+      --code-ink: #F2EFE9;
+      --inline-code-bg: #EFEAE2;
+      --inline-code-ink: #9E341E;
+      --shadow-sm: 0 1px 2px rgba(26, 25, 24, 0.04);
+      --shadow-md: 0 8px 28px rgba(26, 25, 24, 0.07);
+      --shadow-lg: 0 24px 64px rgba(26, 25, 24, 0.14);
+      --header-bg: rgba(250, 248, 245, 0.88);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --container: 1120px;
+      --reader-font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141312;
+      --bg-subtle: #1C1B19;
+      --surface: #1E1D1B;
+      --surface-hover: #252320;
+      --ink: #F2EFE9;
+      --ink-secondary: #B8B2A8;
+      --ink-muted: #847E75;
+      --border: #2C2A27;
+      --border-strong: #3D3A35;
+      --accent: #E07A5F;
+      --accent-hover: #EC937B;
+      --accent-soft: rgba(224, 122, 95, 0.14);
+      --tag-bg: #272522;
+      --tag-ink: #C5BFB5;
+      --code-bg: #0E0D0C;
+      --code-ink: #F2EFE9;
+      --inline-code-bg: #2A2724;
+      --inline-code-ink: #F0987F;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+      --header-bg: rgba(20, 19, 18, 0.86);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================================
+       HEADER / MASTHEAD
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .icon-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .icon-btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .icon-btn.square {
+      width: 36px;
+      padding: 0;
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       EDITORIAL HERO
+       ========================================================================= */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.1vw, 3.05rem);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+      margin: 0;
+      line-height: 1.72;
+    }
+
+    .hero-meta-card {
+      border-left: 1px solid var(--border);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .author-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .author-role {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* =========================================================================
+       FEATURED EDITORIAL SPOTLIGHT
+       ========================================================================= */
+    .featured-section {
+      padding: 40px 0 24px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .section-eyebrow h2 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 38px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .featured-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .featured-card:hover .featured-title {
+      color: var(--accent);
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .category-badge {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .level-badge {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .featured-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      line-height: 1.28;
+      font-weight: 600;
+      margin: 0 0 14px;
+      letter-spacing: -0.015em;
+      transition: color 0.18s ease;
+    }
+
+    .featured-excerpt {
+      color: var(--ink-secondary);
+      margin: 0 0 20px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .featured-highlights {
+      border-left: 1px solid var(--border);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .highlights-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .highlights-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .highlights-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .highlights-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       KNOWLEDGE ARCHIVE SECTION
+       ========================================================================= */
+    .section-block {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      font-weight: 600;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Filter & Search Controls */
+    .archive-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    .search-clear:hover {
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-control {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      height: 32px;
+      width: 34px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.72;
+    }
+
+    /* Editorial List View */
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .article-row {
+      display: grid;
+      grid-template-columns: 155px 1fr auto;
+      gap: 24px;
+      align-items: start;
+      padding: 26px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+      border-radius: 4px;
+    }
+
+    .article-row:hover {
+      background: var(--surface);
+    }
+
+    .article-row:hover .article-row-title {
+      color: var(--accent);
+    }
+
+    .article-row-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .article-row-title {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin: 0 0 8px;
+      transition: color 0.16s ease;
+    }
+
+    .article-row-excerpt {
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      margin: 0 0 12px;
+      max-width: 68ch;
+      line-height: 1.62;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+    }
+
+    .article-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    /* Grid View */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .article-card:hover .article-card-title {
+      color: var(--accent);
+    }
+
+    .article-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.38;
+      font-weight: 600;
+      margin: 10px 0 10px;
+      transition: color 0.16s ease;
+    }
+
+    .article-card-excerpt {
+      color: var(--ink-secondary);
+      font-size: 0.89rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .article-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .bookmark-mini {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
+    }
+
+    .bookmark-mini:hover,
+    .bookmark-mini.saved {
+      color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       CURATED RESOURCES SECTION (BOOKS, TOOLS, REFERENCES)
+       ========================================================================= */
+    .resources-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .resource-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resource-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resource-type {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .resource-pick {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .resource-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 3px;
+      line-height: 1.35;
+    }
+
+    .resource-author {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .resource-note {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .resource-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .resource-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       ABOUT / COLOPHON & FOOTER
+       ========================================================================= */
+    .about-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-box h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    .about-box p {
+      color: var(--ink-secondary);
+      margin: 0 0 14px;
+      line-height: 1.72;
+    }
+
+    .principles-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .principles-list li {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .principles-list strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       ARTICLE READER OVERLAY (FULL EDITORIAL READING EXPERIENCE)
+       ========================================================================= */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .reader-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      width: 0%;
+      z-index: 95;
+      transition: width 0.08s linear;
+    }
+
+    .reader-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 85;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reader-topbar-title {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 460px;
+    }
+
+    .reader-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reader-layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 700px) 240px;
+      gap: 64px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    .reader-header {
+      margin-bottom: 34px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.22;
+      font-weight: 700;
+      margin: 14px 0 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .reader-summary {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+
+    /* Markdown Prose Typography */
+    .prose {
+      font-size: calc(1.03rem * var(--reader-font-scale));
+      line-height: 1.82;
+      color: var(--ink);
+    }
+
+    .prose h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55em;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 2.1em 0 0.7em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 84px;
+    }
+
+    .prose h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22em;
+      font-weight: 600;
+      margin: 1.7em 0 0.55em;
+      scroll-margin-top: 84px;
+    }
+
+    .prose p {
+      margin: 0 0 1.25em;
+    }
+
+    .prose ul, .prose ol {
+      margin: 0 0 1.35em;
+      padding-left: 1.45em;
+    }
+
+    .prose li {
+      margin-bottom: 0.48em;
+    }
+
+    .prose strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .prose a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .prose blockquote {
+      margin: 1.6em 0;
+      padding: 16px 20px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    .prose blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-ink);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .code-block-wrap {
+      margin: 1.6em 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+    }
+
+    .code-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #A8A29E;
+    }
+
+    .copy-code-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: #D6D3D1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-code-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .code-block-wrap pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--code-ink);
+    }
+
+    .code-block-wrap pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.6em 0;
+      font-size: 0.9em;
+    }
+
+    .prose th, .prose td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prose th {
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .prose hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.2em 0;
+    }
+
+    /* Sticky Table of Contents */
+    .reader-sidebar {
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .toc-box {
+      border-left: 1px solid var(--border);
+      padding-left: 16px;
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      transition: color 0.15s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .toc-list li.toc-h3 {
+      padding-left: 12px;
+      font-size: 0.8rem;
+    }
+
+    .related-section {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .related-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+    }
+
+    .related-card:hover {
+      border-color: var(--accent);
+    }
+
+    .related-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      margin: 6px 0 0;
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       MODALS (COMMAND SEARCH & NOTE COMPOSER)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 14, 13, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 72px 20px 24px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-panel.wide {
+      max-width: 820px;
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cmd-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .cmd-results {
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .cmd-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 8px 10px 4px;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .cmd-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .cmd-item-title {
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .cmd-item-sub {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+    }
+
+    /* Composer Modal */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    .form-textarea {
+      min-height: 210px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
+    }
+
+    .helper-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .featured-card,
+      .about-box {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-meta-card,
+      .featured-highlights {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+
+      .reader-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .reader-sidebar {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .article-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 20px 4px;
+      }
+
+      .article-row-right {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .featured-card {
+        padding: 24px;
+      }
+
+      .about-box {
+        padding: 26px 22px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-btn .btn-text-hide-sm {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       HEADER / MASTHEAD
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <span class="brand-mark" id="brandMark">K</span>
+        <span id="brandName">Sổ Tay Kỹ Thuật</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#top" class="active">Trang chủ</a>
+        <a href="#kien-thuc">Kho kiến thức</a>
+        <a href="#tai-nguyen">Sách &amp; Công cụ</a>
+        <a href="#gioi-thieu">Về trang này</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearchBtn" title="Tìm kiếm nhanh (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="btn-text-hide-sm">Tìm nhanh</span>
+          <span class="kbd btn-text-hide-sm">Ctrl K</span>
+        </button>
+
+        <button class="icon-btn primary" id="openComposerBtn" title="Viết ghi chú mới">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span class="btn-text-hide-sm">Viết ghi chú</span>
+        </button>
+
+        <button class="icon-btn square" id="themeToggleBtn" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển giao diện Sáng/Tối">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =======================================================================
+         EDITORIAL HERO
+         ======================================================================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot"></span>
+            <span id="heroKicker">SỔ TAY KỸ THUẬT • XUẤT BẢN CÁ NHÂN</span>
+          </div>
+          <h1 id="heroHeadline">Ghi chép về kiến trúc phần mềm, lập trình và tư duy kỹ thuật.</h1>
+          <p class="hero-desc" id="heroDesc">
+            Nơi tôi hệ thống hóa những kiến thức đã học, phân tích các bài toán kỹ thuật thực tế và lưu lại những cuốn sách, công cụ đáng tin cậy nhất trong quá trình làm nghề.
+          </p>
+        </div>
+
+        <aside class="hero-meta-card">
+          <div class="author-inline">
+            <div class="author-avatar" id="authorAvatar">MK</div>
+            <div>
+              <div class="author-name" id="authorName">Nguyễn Minh Khôi</div>
+              <div class="author-role" id="authorRole">Software Engineer • System Design</div>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num" id="statArticles">0</div>
+              <div class="stat-label">Bài viết</div>
+            </div>
+            <div>
+              <div class="stat-num" id="statTopics">0</div>
+              <div class="stat-label">Chủ đề</div>
+            </div>
+            <div>
+              <div class="stat-num" id="statResources">0</div>
+              <div class="stat-label">Tài nguyên</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         FEATURED ARTICLE SPOTLIGHT
+         ======================================================================= -->
+    <section class="featured-section" aria-label="Bài viết tiêu điểm">
+      <div class="container">
+        <div class="section-eyebrow">
+          <h2>Bài viết tiêu điểm</h2>
+          <span style="font-size:0.82rem;color:var(--ink-muted);" id="featuredUpdated"></span>
+        </div>
+        <div id="featuredContainer"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         KNOWLEDGE ARCHIVE
+         ======================================================================= -->
+    <section class="section-block" id="kien-thuc">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Kho kiến thức &amp; Ghi chú</h2>
+            <p class="section-subtitle">Các bài phân tích chuyên sâu, ghi chú thực hành và bài học đúc kết theo từng chủ đề.</p>
+          </div>
+          <button class="pill" id="savedFilterBtn" title="Chỉ xem bài đã đánh dấu">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            Đã lưu (<span id="savedCount">0</span>)
+          </button>
+        </div>
+
+        <div class="archive-controls">
+          <div class="controls-top">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" class="search-input" id="articleSearchInput" placeholder="Tìm theo tiêu đề, từ khóa (vd: Luật Đất đai, ĐTM, Windows, Android TV, Symbian)..." />
+              <button class="search-clear" id="clearSearchBtn" aria-label="Xóa từ khóa">✕</button>
+            </div>
+
+            <div class="controls-right">
+              <select class="select-control" id="sortSelect" aria-label="Sắp xếp bài viết">
+                <option value="newest">Mới nhất trước</option>
+                <option value="oldest">Cũ nhất trước</option>
+                <option value="reading-asc">Đọc nhanh trước</option>
+                <option value="reading-desc">Chuyên sâu nhất</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+                <button class="view-btn active" id="viewListBtn" title="Danh sách tạp chí">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+                <button class="view-btn" id="viewGridBtn" title="Lưới thẻ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="categoryPills"></div>
+        </div>
+
+        <div id="articlesContainer"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CURATED RESOURCES (BOOKS, TOOLS, REFERENCES)
+         ======================================================================= -->
+    <section class="section-block" id="tai-nguyen">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Tủ sách, Văn bản Pháp luật &amp; Công cụ</h2>
+            <p class="section-subtitle">Hệ thống văn bản quy phạm pháp luật, sách chuyên ngành, tài liệu chính hãng và công cụ thực hành tương ứng với 8 mảng kiến thức.</p>
+          </div>
+        </div>
+
+        <div class="resources-tabs" id="resourceTabs"></div>
+        <div class="resources-grid" id="resourcesContainer"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ABOUT / COLOPHON
+         ======================================================================= -->
+    <section class="section-block" id="gioi-thieu">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <div class="kicker" style="margin-bottom:10px;">VỀ KHU VƯỜN TRI THỨC NÀY</div>
+            <h2>Viết để hiểu sâu hơn, lưu giữ để chia sẻ lâu dài.</h2>
+            <p id="aboutParagraph1">
+              Trang web này là sổ tay mở của tôi — nơi mọi khái niệm kỹ thuật đều được diễn giải lại bằng ngôn ngữ rõ ràng nhất có thể, đi kèm ví dụ thực tế và những điểm dễ mắc sai lầm.
+            </p>
+            <p>
+              Toàn bộ trang được đóng gói gọn trong một file HTML duy nhất. Bạn có thể bấm <strong>+ Viết ghi chú</strong> để thêm bài viết ngay trên trình duyệt, hoặc mở file này bằng trình soạn thảo mã nguồn để chỉnh sửa trực tiếp phần <code>SITE_CONFIG</code>, <code>ARTICLES</code> và <code>RESOURCES</code>.
+            </p>
+          </div>
+
+          <ul class="principles-list">
+            <li>
+              <strong>Chính xác &amp; Có căn cứ</strong>
+              Các nội dung pháp luật đất đai, môi trường, địa chất luôn gắn với số hiệu văn bản và quy trình thực tiễn rõ ràng.
+            </li>
+            <li>
+              <strong>Thực hành &amp; Làm chủ thiết bị</strong>
+              Kinh nghiệm sử dụng Windows, iOS, Android, Android TV và Nokia Symbian OS được đúc kết từ thao tác trực tiếp, dễ áp dụng.
+            </li>
+            <li>
+              <strong>Gọn nhẹ &amp; Không sao nhãng</strong>
+              Thiết kế ưu tiên trải nghiệm đọc mạch lạc, có chế độ Sáng/Tối, mục lục tự động và tìm kiếm tức thì.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footerCopyright">© 2026 Nguyễn Minh Khôi — Sổ Tay Kỹ Thuật</div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       ARTICLE READER OVERLAY
+       ========================================================================= -->
+  <div class="reading-progress" id="readingProgress"></div>
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Đọc bài viết">
+    <div class="reader-topbar">
+      <div class="reader-topbar-inner">
+        <button class="icon-btn" id="closeReaderBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Quay lại
+        </button>
+
+        <div class="reader-topbar-title" id="readerTopTitle"></div>
+
+        <div class="reader-tools">
+          <button class="icon-btn square" id="fontDecBtn" title="Giảm cỡ chữ">A-</button>
+          <button class="icon-btn square" id="fontIncBtn" title="Tăng cỡ chữ">A+</button>
+          <button class="icon-btn" id="readerBookmarkBtn" title="Đánh dấu bài viết">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <span class="btn-text-hide-sm" id="readerBookmarkText">Lưu bài</span>
+          </button>
+          <button class="icon-btn" id="deleteCustomArticleBtn" style="display:none;color:var(--accent);" title="Xóa bài tự viết">
+            Xóa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reader-layout">
+      <article>
+        <header class="reader-header" id="readerHeader"></header>
+        <div class="prose" id="readerBody"></div>
+        <section class="related-section" id="relatedSection" style="display:none;">
+          <div class="section-eyebrow" style="margin-bottom:0;">
+            <h2>Đọc tiếp liên quan</h2>
+          </div>
+          <div class="related-grid" id="relatedGrid"></div>
+        </section>
+      </article>
+
+      <aside class="reader-sidebar" id="readerSidebar">
+        <div class="toc-box" id="tocBox">
+          <div class="toc-title">Mục lục</div>
+          <ul class="toc-list" id="tocList"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       QUICK SEARCH COMMAND PALETTE (Ctrl+K)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
+    <div class="modal-panel">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" class="cmd-input" id="cmdSearchInput" placeholder="Tìm bài viết, chủ đề, sách hoặc công cụ..." />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       NOTE COMPOSER MODAL (+ VIẾT GHI CHÚ)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-label="Viết ghi chú mới">
+    <div class="modal-panel wide">
+      <div class="modal-header">
+        <h3>Thêm bài viết / ghi chú mới</h3>
+        <button class="icon-btn square" id="closeComposerBtn" aria-label="Đóng">✕</button>
+      </div>
+      <form id="composerForm">
+        <div class="modal-body">
+          <div class="form-field">
+            <label for="noteTitle">Tiêu đề bài viết *</label>
+            <input type="text" id="noteTitle" class="form-input" required placeholder="VD: Cách tối ưu hóa truy vấn SQL trong hệ thống lớn" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="noteCategory">Chủ đề *</label>
+              <input type="text" id="noteCategory" class="form-input" required list="categorySuggestions" placeholder="VD: Luật Đất đai hoặc Máy tính Windows" />
+              <datalist id="categorySuggestions">
+                <option value="Luật Đất đai"></option>
+                <option value="Môi trường"></option>
+                <option value="Địa chất Khoáng sản"></option>
+                <option value="Máy tính Windows"></option>
+                <option value="iOS"></option>
+                <option value="Android TV"></option>
+                <option value="Điện thoại Android"></option>
+                <option value="Nokia Symbian OS"></option>
+              </datalist>
+            </div>
+            <div class="form-field">
+              <label for="noteLevel">Mức độ ghi chú</label>
+              <select id="noteLevel" class="form-input">
+                <option value="Chuyên sâu">Chuyên sâu</option>
+                <option value="Hướng dẫn">Hướng dẫn</option>
+                <option value="Ghi chú nhanh">Ghi chú nhanh</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="noteTags">Thẻ (cách nhau bởi dấu phẩy)</label>
+              <input type="text" id="noteTags" class="form-input" placeholder="VD: PostgreSQL, Performance, SQL" />
+            </div>
+            <div class="form-field">
+              <label for="noteSummary">Tóm tắt ngắn *</label>
+              <input type="text" id="noteSummary" class="form-input" required placeholder="1-2 câu mô tả điểm cốt lõi của bài viết..." />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="noteContent">Nội dung (hỗ trợ Markdown: ## Tiêu đề, **đậm**, `code`, ```khối mã```, > trích dẫn, - danh sách) *</label>
+            <textarea id="noteContent" class="form-textarea" required placeholder="## Bối cảnh vấn đề&#10;&#10;Viết kiến thức của bạn ở đây...&#10;&#10;```js&#10;console.log('Hello knowledge!');&#10;```"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="helper-hint">Lưu tức thì trên trình duyệt &amp; có thể sao chép mã để dán cố định vào file HTML.</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="icon-btn" id="copyArticleSnippetBtn">Sao chép mã JS</button>
+            <button type="submit" class="icon-btn primary">Lưu &amp; Hiển thị</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- =========================================================================
+       DATA & APPLICATION SCRIPT
+       >>> HƯỚNG DẪN CHỈNH SỬA NHANH:
+       Bạn chỉ cần chỉnh sửa 3 biến: SITE_CONFIG, ARTICLES, RESOURCES bên dưới
+       để thay đổi toàn bộ thông tin cá nhân, bài viết và tài nguyên của bạn!
+       ========================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. THÔNG TIN CÁ NHÂN & CẤU HÌNH TRANG (CHỈNH SỬA TẠI ĐÂY)
+       ------------------------------------------------------------------------- */
+    const SITE_CONFIG = {
+      siteName: "Sổ Tay Tri Thức",
+      brandMark: "T",
+      kicker: "KHO TRI THỨC CÁ NHÂN • TÀI NGUYÊN & CÔNG NGHỆ",
+      headline: "Ghi chép về Pháp luật Đất đai, Môi trường, Địa chất và Hệ sinh thái Công nghệ.",
+      description:
+        "Nơi tôi hệ thống hóa kiến thức chuyên môn về Luật đất đai, Môi trường, Địa chất khoáng sản cùng kinh nghiệm thực tế làm chủ Windows, iOS, Android, Android TV và Nokia Symbian OS.",
+      author: {
+        name: "Tên của bạn",
+        initials: "TK",
+        role: "Tài nguyên & Môi trường • Đam mê Công nghệ & Hệ điều hành",
+        about:
+          "Trang web này là sổ tay mở của tôi — kết nối hai niềm quan tâm lớn: kiến thức pháp lý & chuyên môn về đất đai, môi trường, địa chất khoáng sản cùng thế giới thiết bị từ Windows, iOS, Android, Android TV cho tới huyền thoại Nokia Symbian OS.",
+        links: [
+          { label: "Facebook", url: "https://facebook.com/" },
+          { label: "GitHub", url: "https://github.com/" },
+          { label: "Email", url: "mailto:ban@example.com" }
+        ]
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       2. KHO BÀI VIẾT & KIẾN THỨC (8 CHỦ ĐỀ CHÍNH — CHỈNH SỬA / BỔ SUNG TẠI ĐÂY)
+       ------------------------------------------------------------------------- */
+    const DEFAULT_ARTICLES = [
+      {
+        id: "luat-dat-dai-2024-diem-moi-cot-loi",
+        featured: true,
+        title: "Luật Đất đai 2024 (31/2024/QH15): Những điểm mới cốt lõi về giá đất, quy hoạch và cấp Sổ đỏ",
+        category: "Luật Đất đai",
+        level: "Chuyên sâu",
+        date: "2026-11-20",
+        tags: ["Luật Đất đai 2024", "Sổ đỏ", "Bảng giá đất", "Quy hoạch"],
+        summary:
+          "Hệ thống hóa các thay đổi trọng tâm của Luật Đất đai số 31/2024/QH15 (có hiệu lực từ 01/08/2024): bãi bỏ khung giá đất, bảng giá đất hằng năm, mở rộng điều kiện cấp GCN và nguyên tắc bồi thường tái định cư.",
+        highlights: [
+          "Có hiệu lực sớm từ 01/08/2024 (theo Luật 43/2024/QH15), thay thế Luật Đất đai 2013.",
+          "Bỏ khung giá đất của Chính phủ; UBND cấp tỉnh xây dựng bảng giá đất mới sát giá thị trường.",
+          "Mở rộng mốc xem xét cấp Sổ đỏ cho đất không có giấy tờ, không tranh chấp trước 01/07/2014."
+        ],
+        content: `
+## Khung pháp lý & Thời điểm có hiệu lực
+
+**Luật Đất đai năm 2024 (số 31/2024/QH15)** được Quốc hội khóa XV thông qua ngày 18/01/2024. Theo Luật sửa đổi số 43/2024/QH15, thời điểm có hiệu lực chung được đẩy sớm lên **01/08/2024** (riêng Điều 190 về hoạt động lấn biển và Điều 248 sửa đổi Luật Lâm nghiệp có hiệu lực từ 01/04/2024).
+
+> Hiểu đúng cơ chế xác định giá đất, phân loại đất và trình tự thu hồi – bồi thường giúp hạn chế rủi ro pháp lý khi giao dịch, chuyển mục đích hoặc triển khai dự án.
+
+## 1. Bãi bỏ khung giá đất & Cơ chế định giá theo nguyên tắc thị trường
+
+Thay vì ban hành bảng giá đất định kỳ 5 năm một lần bị bó buộc bởi khung giá đất như trước, Luật 2024 quy định:
+
+- **Bỏ hoàn toàn khung giá đất** cấp Trung ương.
+- Từ ngày 01/01/2026 trở đi, UBND cấp tỉnh xây dựng và trình HĐND thông qua **Bảng giá đất hằng năm** để tiệm cận mặt bằng giao dịch thực tế.
+- Quy định rõ **4 phương pháp định giá đất** (so sánh, thu nhập, thặng dư, hệ số điều chỉnh giá đất) và điều kiện áp dụng từng phương pháp.
+
+## 2. Mở rộng điều kiện cấp Giấy chứng nhận (Sổ đỏ) cho đất không giấy tờ
+
+Hộ gia đình, cá nhân đang sử dụng đất ổn định, **không có tranh chấp**, phù hợp quy hoạch mà chưa có giấy tờ về quyền sử dụng đất được chia thành các mốc thời gian rõ ràng hơn (trước 18/12/1980; từ 18/12/1980 đến trước 15/10/1993; và kéo dài mốc xét cấp đến **trước ngày 01/07/2014** — tăng thêm 10 năm so với Luật 2013).
+
+## 3. Điểm mới về Thu hồi đất, Bồi thường & Tái định cư
+
+| Nội dung | Quy định trọng tâm tại Luật Đất đai 2024 |
+| --- | --- |
+| **Điều kiện thu hồi** | Phải hoàn thành phê duyệt phương án bồi thường, hỗ trợ, tái định cư và bố trí tái định cư **trước khi** có quyết định thu hồi đất. |
+| **Hình thức bồi thường** | Đa dạng hơn: bằng đất cùng mục đích, bằng tiền, bằng đất khác mục đích hoặc bằng nhà ở tùy quỹ đất địa phương. |
+| **Quy hoạch sử dụng đất** | Công khai minh bạch quy hoạch, kế hoạch sử dụng đất hằng năm cấp huyện và tăng quyền của người dân trong khu vực quy hoạch treo. |
+
+## Checklist kiểm tra nhanh trước khi giao dịch quyền sử dụng đất
+
+1. Kiểm tra tính pháp lý của Giấy chứng nhận (thông tin thửa đất, mục đích sử dụng, thời hạn, ghi chú thế chấp hoặc hạn chế quyền).
+2. Tra cứu **quy hoạch sử dụng đất** và quy hoạch xây dựng tại cơ quan chức năng địa phương.
+3. Đối chiếu hiện trạng thực tế (diện tích, ranh giới, mốc giới, lối đi chung) với bản đồ địa chính để tránh tranh chấp giáp ranh.
+4. Xác định rõ nghĩa vụ tài chính (thuế thu nhập cá nhân, lệ phí trước bạ, tiền sử dụng đất nếu chuyển mục đích).
+        `
+      },
+      {
+        id: "phap-luat-moi-truong-dtm-giay-phep-moi-truong",
+        title: "Lĩnh vực Môi trường (Luật BVMT 72/2020/QH14): Phân loại dự án, ĐTM và Giấy phép môi trường",
+        category: "Môi trường",
+        level: "Chuyên sâu",
+        date: "2026-11-15",
+        tags: ["Luật BVMT 2020", "ĐTM", "Giấy phép môi trường", "Quan trắc"],
+        summary:
+          "Tổng quan cơ chế quản lý môi trường theo tiêu chí rủi ro dự án (Nhóm I, II, III, IV), quy trình lập báo cáo ĐTM và tích hợp 7 loại thủ tục cũ vào một Giấy phép môi trường duy nhất.",
+        content: `
+## Tư duy quản lý mới của Luật Bảo vệ môi trường 2020
+
+**Luật Bảo vệ môi trường số 72/2020/QH14** (hiệu lực từ 01/01/2022) cùng **Nghị định 08/2022/NĐ-CP** và **Thông tư 02/2022/TT-BTNMT** đánh dấu bước chuyển lớn: quản lý dự án đầu tư dựa trên **mức độ nguy cơ tác động xấu đến môi trường** thay vì chỉ dựa trên tên ngành nghề rời rạc.
+
+## Phân loại 4 nhóm dự án đầu tư theo tiêu chí môi trường
+
+| Nhóm dự án | Mức độ tác động | Thủ tục môi trường chính cần thực hiện |
+| --- | --- | --- |
+| **Nhóm I** | Nguy cơ tác động xấu ở mức độ **cao** | Đánh giá sơ bộ tác động (nếu thuộc diện), lập **ĐTM** và xin **Giấy phép môi trường (GPMT)** trước khi vận hành. |
+| **Nhóm II** | Có nguy cơ tác động xấu đến môi trường | Lập **ĐTM** (nếu có yếu tố nhạy cảm theo Điều 30) và xin **GPMT** khi có phát sinh chất thải phải xử lý. |
+| **Nhóm III** | Ít có nguy cơ tác động xấu | Xin **GPMT** (nếu phát sinh nước thải/khí thải/CTNH cần xử lý) hoặc **Đăng ký môi trường** tại UBND cấp xã. |
+| **Nhóm IV** | Không có nguy cơ tác động xấu | Miễn lập ĐTM, miễn GPMT (và một số trường hợp miễn cả đăng ký môi trường). |
+
+## Đánh giá tác động môi trường (ĐTM — Điều 30 đến 37)
+
+- **Thời điểm thực hiện**: Giai đoạn chuẩn bị dự án (đồng thời với lập Báo cáo nghiên cứu khả thi).
+- **Mục tiêu**: Dự báo các nguồn tác động (nước thải, khí thải, tiếng ồn, chất thải rắn, rủi ro sự cố), đề xuất công trình xử lý và chương trình quản lý – giám sát môi trường.
+- **Tham vấn cộng đồng**: Bắt buộc tham vấn cộng đồng dân cư, cá nhân chịu tác động trực tiếp và cơ quan liên quan để tăng tính minh bạch.
+
+## Giấy phép môi trường (GPMT — Điều 39 đến 49)
+
+GPMT thay thế và tích hợp hàng loạt giấy phép con trước đây (xác nhận hoàn thành công trình BVMT, giấy phép xả nước thải vào nguồn nước/công trình thủy lợi, sổ đăng ký chủ nguồn thải CTNH, giấy phép xả khí thải công nghiệp...) thành **một giấy phép duy nhất**.
+
+### Lưu ý vận hành thực tế cho doanh nghiệp và tư vấn
+1. Kiểm soát chặt chẽ **vận hành thử nghiệm** công trình xử lý chất thải sau khi có GPMT để đo đạc mẫu khí/nước đạt QCVN.
+2. Thực hiện chế độ **báo cáo công tác bảo vệ môi trường định kỳ** hằng năm đúng thời hạn.
+3. Đối với nguồn thải lưu lượng lớn, bắt buộc lắp đặt hệ thống **quan trắc tự động, liên tục** truyền dữ liệu trực tiếp về Sở Tài nguyên và Môi trường.
+        `
+      },
+      {
+        id: "dia-chat-khoang-san-phan-nhom-quan-ly-mo",
+        title: "Địa chất & Khoáng sản (Luật 54/2024/QH15): Phân 4 nhóm khoáng sản và Chu trình quản lý mỏ",
+        category: "Địa chất Khoáng sản",
+        level: "Chuyên sâu",
+        date: "2026-11-10",
+        tags: ["Địa chất", "Khoáng sản", "Luật 54/2024/QH15", "Khai thác mỏ"],
+        summary:
+          "Các quy định cốt lõi của Luật Địa chất và Khoáng sản 2024 (hiệu lực từ 01/07/2025): phân loại 4 nhóm khoáng sản tại Điều 6, phân cấp quản lý và chu trình từ điều tra địa chất đến đóng cửa mỏ.",
+        content: `
+## Bước ngoặt từ Luật Địa chất và Khoáng sản 2024
+
+**Luật Địa chất và khoáng sản số 54/2024/QH15** được Quốc hội thông qua ngày 29/11/2024 và chính thức có hiệu lực từ **01/07/2025** (thay thế Luật Khoáng sản 2010). Lần đầu tiên, công tác **điều tra cơ bản địa chất** (lập bản đồ địa chất, điều tra tai biến địa chất, di sản địa chất, công viên địa chất) được quy định đầy đủ ngang tầm với quản lý tài nguyên khoáng sản.
+
+## Phân loại 4 nhóm khoáng sản (Điều 6)
+
+Việc phân chia thành 4 nhóm theo công dụng giúp áp dụng quy trình cấp phép tương xứng, giảm thủ tục rườm rà cho vật liệu san lấp công trình trọng điểm nhưng quản lý chặt khoáng sản chiến lược:
+
+| Nhóm | Danh mục chính | Đặc trưng quản lý |
+| --- | --- | --- |
+| **Nhóm I** | Khoáng sản kim loại, khoáng sản năng lượng (trừ than bùn), đá quý/đá bán quý, khoáng chất công nghiệp | Giá trị kinh tế – chiến lược cao, yêu cầu thăm dò kỹ và quản lý chặt ở cấp Trung ương. |
+| **Nhóm II** | Khoáng sản làm vật liệu công nghiệp xây dựng (xi măng, gạch ốp lát, sứ vệ sinh, kính, đá ốp lát, vật liệu chịu lửa) | Phục vụ ngành công nghiệp sản xuất vật liệu quy mô lớn. |
+| **Nhóm III** | Vật liệu xây dựng thông thường (trừ nhóm II, IV), than bùn, bùn khoáng, nước khoáng và nước nóng thiên nhiên | Phân cấp mạnh cho địa phương gắn với quy hoạch tỉnh. |
+| **Nhóm IV** | Đất sét, đất đồi, đất lẫn đá/cát/cuội/sỏi, cát (trừ cát sỏi lòng sông/hồ/biển) **chỉ dùng san lấp, đắp nền móng, phòng chống thiên tai** | Đơn giản hóa thủ tục cấp phép nhằm tháo gỡ nguồn vật liệu cho hạ tầng giao thông, thủy lợi. |
+
+## Chu trình kỹ thuật – pháp lý của một dự án khoáng sản
+
+1. **Điều tra cơ bản địa chất & Khoanh định khu vực**: Xây dựng cơ sở dữ liệu địa chất quốc gia, xác định khu vực cấm/tạm thời cấm hoạt động khoáng sản và khu vực dự trữ khoáng sản quốc gia.
+2. **Thăm dò & Phê duyệt trữ lượng**: Lấy mẫu, khoan thăm dò, xác định cấp tài nguyên – trữ lượng tin cậy (cấp 111, 121, 122...) và báo cáo kết quả thăm dò.
+3. **Tính tiền cấp quyền khai thác & Cấp Giấy phép khai thác**: Gắn chặt với thiết kế mỏ, báo cáo ĐTM và phương án cải tạo, phục hồi môi trường (ký quỹ bảo vệ môi trường).
+4. **Khai thác, thống kê sản lượng & Đóng cửa mỏ**: Kiểm soát sản lượng khai thác thực tế (trạm cân, camera giám sát), thu hồi tối đa khoáng sản đi kèm và hoàn thổ an toàn sau khi kết thúc khai thác.
+
+> Nguyên tắc cốt lõi trong địa chất khoáng sản là **khai thác đi đôi với tiết kiệm tài nguyên và hoàn nguyên môi trường** — bởi khoáng sản là tài nguyên không tái tạo.
+        `
+      },
+      {
+        id: "may-tinh-windows-quan-tri-toi-uu-sua-loi",
+        title: "Máy tính Windows: Quy trình sửa lỗi hệ thống bằng DISM, SFC và quản trị sạch với Winget",
+        category: "Máy tính Windows",
+        level: "Hướng dẫn",
+        date: "2026-11-04",
+        tags: ["Windows 11", "PowerShell", "DISM", "Sysinternals", "Tối ưu"],
+        summary:
+          "Bộ lệnh chuẩn để chẩn đoán và khôi phục tệp hệ thống Windows bị hỏng mà không cần cài lại máy, kết hợp Winget và Sysinternals để giữ máy chạy ổn định, gọn nhẹ.",
+        content: `
+## Khi Windows gặp lỗi màn hình xanh, treo Explorer hoặc lỗi Update
+
+Trước khi nghĩ tới việc cài lại Windows hay dùng các phần mềm "dọn rác/sửa Registry" không rõ nguồn gốc, bộ công cụ dòng lệnh tích hợp sẵn của Microsoft thường giải quyết được phần lớn sự cố tệp hệ thống.
+
+## 1. Bộ đôi DISM và SFC khôi phục tệp hệ thống
+
+Mở **Windows Terminal / PowerShell với quyền Administrator** và chạy tuần tự 2 lệnh sau (luôn chạy DISM trước để sửa kho ảnh hệ thống, rồi mới chạy SFC):
+
+\`\`\`powershell
+# Bước 1: Kiểm tra và sửa chữa Component Store của Windows
+DISM /Online /Cleanup-Image /RestoreHealth
+
+# Bước 2: Quét và thay thế các tệp hệ thống bị lỗi
+sfc /scannow
+\`\`\`
+
+Sau khi hoàn tất, khởi động lại máy. Nếu nghi ngờ lỗi ổ đĩa, kiểm tra thêm tình trạng tệp tin hệ thống với \`chkdsk C: /scan\`.
+
+## 2. Quản lý & cập nhật phần mềm sạch bằng Winget
+
+**Windows Package Manager (\`winget\`)** cho phép cài đặt và cập nhật đồng loạt phần mềm từ nguồn chính chủ mà không lo tải nhầm bộ cài dính phần mềm quảng cáo:
+
+\`\`\`powershell
+# Xem danh sách phần mềm đang có bản cập nhật mới
+winget upgrade
+
+# Cập nhật toàn bộ ứng dụng lên bản mới nhất
+winget upgrade --all --accept-source-agreements --accept-package-agreements
+
+# Xuất danh sách phần mềm đã cài để sao lưu trước khi đổi máy
+winget export -o apps-backup.json
+\`\`\`
+
+## 3. Tối ưu hiệu năng bền vững (không phá vỡ hệ điều hành)
+
+- **Kiểm soát khởi động bằng Autoruns (Sysinternals)**: Xem toàn bộ tiến trình chạy cùng Windows (Startup, Scheduled Tasks, Services) chi tiết hơn Task Manager rất nhiều.
+- **Tắt tính năng không cần thiết an toàn**: Giảm ứng dụng chạy nền trong *Settings → Apps → Installed apps*, bật *Storage Sense* tự dọn tệp tạm.
+- **Bảo vệ hệ thống**: Giữ **Windows Defender + Controlled Folder Access** hoạt động thay vì cài chồng nhiều phần mềm diệt virus nặng máy; luôn tạo ít nhất một **System Restore Point** trước khi chỉnh sửa sâu Registry hoặc Group Policy.
+        `
+      },
+      {
+        id: "ios-bao-mat-quan-ly-pin-va-shortcuts",
+        title: "Hệ điều hành iOS: Bảo mật đa lớp, bảo vệ pin và tự động hóa công việc bằng Shortcuts",
+        category: "iOS",
+        level: "Hướng dẫn",
+        date: "2026-10-28",
+        tags: ["iOS", "iPhone", "Security", "Shortcuts", "Pin"],
+        summary:
+          "Cách thiết lập các lớp bảo vệ quan trọng trên iPhone/iPad (Stolen Device Protection, Advanced Data Protection), tối ưu chu kỳ sạc pin và tận dụng ứng dụng Phím tắt (Shortcuts).",
+        content: `
+## Kiến trúc bảo mật thực dụng trên iOS
+
+Điểm mạnh lớn nhất của iOS nằm ở sự kết hợp giữa phần cứng (**Secure Enclave**) và cơ chế **Sandbox** tách biệt dữ liệu từng ứng dụng. Để tận dụng tối đa khả năng bảo vệ này, nên bật đủ 4 thiết lập sau:
+
+1. **Bảo vệ thiết bị khi bị đánh cắp (Stolen Device Protection)**: Yêu cầu Face ID/Touch ID và trì hoãn 1 giờ khi đổi mật khẩu Apple Account hoặc tắt Find My ở vị trí lạ.
+2. **Bảo vệ dữ liệu nâng cao (Advanced Data Protection)**: Mã hóa đầu cuối (End-to-End Encryption) cho hầu hết dữ liệu sao lưu trên iCloud (Ảnh, Ghi chú, Bản sao lưu iCloud).
+3. **Khóa truy cập từ màn hình khóa**: Tắt *Control Center*, *USB Accessories* và *Reply with Message* khi máy đang khóa để tránh kẻ gian ngắt mạng hoặc trích xuất dữ liệu.
+4. **Dùng Khóa bảo mật (Passkey) & Mật khẩu chữ-số**: Thay mã PIN 4–6 số dễ nhìn trộm bằng mật mã kết hợp chữ và số.
+
+## Quản lý pin iPhone khoa học — không cần quá lo lắng
+
+Pin Lithium-ion lão hóa chủ yếu do **nhiệt độ cao** và **duy trì mức 100% / dưới 15% quá lâu**:
+
+- Bật **Sạc pin được tối ưu hóa** hoặc đặt **Giới hạn sạc 80%–85%** (trên các đời iPhone hỗ trợ) nếu bạn thường xuyên cắm sạc qua đêm hoặc làm việc gần nguồn điện.
+- Hạn chế vừa sạc nhanh vừa chơi game hoặc dùng 5G ngoài nắng nóng — nhiệt độ mới là yếu tố làm chai pin nhanh nhất.
+- Không cần vuốt đóng tất cả ứng dụng đa nhiệm liên tục: iOS tự đóng băng app nền hiệu quả; việc đóng rồi mở lại từ đầu thực tế còn tốn pin hơn.
+
+## Tự động hóa thông minh với Apple Shortcuts (Phím tắt)
+
+Ứng dụng **Shortcuts** tích hợp sẵn giúp biến iPhone thành trợ lý tự động mà không cần cài thêm phần mềm bên thứ ba:
+
+- **Tự động bật Chế độ nguồn điện thấp** khi pin xuống dưới 25% và tự tắt khi cắm sạc trên 60%.
+- **Chuyển chế độ Tập trung (Focus)** theo vị trí cơ quan / ở nhà để tự động tắt thông báo công việc ngoài giờ.
+- **Nén & đổi kích thước ảnh hàng loạt** trước khi gửi báo cáo qua email hoặc Zalo/Telegram.
+        `
+      },
+      {
+        id: "android-tv-toi-uu-sideload-va-trinh-chieu",
+        title: "Android TV & Google TV: Tinh chỉnh mượt mà, ADB qua Wi-Fi và tối ưu phát phim 4K HDR",
+        category: "Android TV",
+        level: "Hướng dẫn",
+        date: "2026-10-18",
+        tags: ["Android TV", "Google TV", "ADB", "Kodi", "Home Theater"],
+        summary:
+          "Biến chiếc Android TV hoặc TV Box cấu hình khiêm tốn trở nên phản hồi nhanh, gọn gàng không quảng cáo màn hình chính, hỗ trợ cài APK chuẩn TV và truyền âm thanh Passthrough.",
+        content: `
+## Vì sao Android TV dùng một thời gian hay chậm và giật?
+
+Phần lớn TV thông minh và TV Box chỉ có 1.5GB–2GB RAM và bộ nhớ eMMC tốc độ thấp, trong khi màn hình chính (Google TV / Android TV Home) liên tục tải banner đề xuất, quảng cáo và nhiều ứng dụng nhà sản xuất chạy ngầm.
+
+## 1. Kết nối ADB qua Wi-Fi để quản trị TV từ máy tính
+
+Bật **Tùy chọn nhà phát triển** (*Cài đặt → Thiết bị → Giới thiệu → nhấn 7 lần vào Bản dựng*), bật **Gỡ lỗi qua mạng / USB**, lấy địa chỉ IP của TV và kết nối từ máy tính:
+
+\`\`\`bash
+# Kết nối tới Android TV trong cùng mạng LAN
+adb connect 192.168.1.50:5555
+
+# Cài đặt nhanh ứng dụng (.apk) chuẩn Android TV
+adb install -r SmartTube_stable.apk
+
+# Giảm tỉ lệ hoạt ảnh để giao diện phản hồi tức thì hơn
+adb shell settings put global window_animation_scale 0.5
+adb shell settings put global transition_animation_scale 0.5
+adb shell settings put global animator_duration_scale 0.5
+\`\`\`
+
+## 2. Gọn hóa giao diện & Chọn bộ ứng dụng đáng dùng
+
+- **Launcher gọn nhẹ**: Chuyển sang chế độ *Apps Only* trên Google TV hoặc dùng **Projectivy Launcher** (hỗ trợ nền tối sạch sẽ, mở thẳng ứng dụng yêu thích, tự đổi đầu vào HDMI).
+- **Truyền file nhanh giữa điện thoại & TV**: Dùng **LocalSend** hoặc **Send Files to TV** qua mạng Wi-Fi nội bộ, không cần rút cắm USB nhiều lần.
+- **Xem phim chất lượng cao từ NAS / ổ cứng mạng (SMB/NFS)**: **Kodi** hoặc **Nova Video Player** cho khả năng tự tải poster, phụ đề và quản lý thư viện rất tốt.
+
+## 3. Tối ưu hình ảnh HDR & Âm thanh vòm (Soundbar / AVR)
+
+1. Bật **Match Content Frame Rate** (nếu TV/Box hỗ trợ Android TV 12+) để phim 24fps không bị giật khung hình (judder) trên màn hình 60Hz.
+2. Trong phần âm thanh hệ thống và trong Kodi/Plex, bật **Passthrough** qua cổng **HDMI eARC** để giữ nguyên luồng âm thanh Dolby Digital Plus / Dolby Atmos / DTS thay vì để TV nén lại thành PCM 2.0.
+3. Ưu tiên cắm dây mạng LAN (hoặc Wi-Fi 5GHz gần router) khi phát phim 4K Remux có bitrate cao (60–90 Mbps).
+        `
+      },
+      {
+        id: "dien-thoai-android-adb-debloat-bao-mat",
+        title: "Điện thoại Android: Dùng ADB gỡ app rác không cần Root, kiểm soát quyền và tối ưu pin",
+        category: "Điện thoại Android",
+        level: "Hướng dẫn",
+        date: "2026-10-06",
+        tags: ["Android", "ADB", "Debloat", "Private DNS", "Tối ưu"],
+        summary:
+          "Khai thác sức mạnh mở của Android một cách an toàn: gỡ ứng dụng cài sẵn thừa thãi cho user hiện tại bằng ADB, thiết lập Private DNS và quy trình sao lưu sạch dữ liệu.",
+        content: `
+## Làm chủ Android mà không cần mở khóa Bootloader hay Root
+
+Trước đây, người dùng Android thường phải Root máy để tinh chỉnh sâu, nhưng điều đó dễ làm mất bảo mật ngân hàng/VNeID và không nhận cập nhật OTA. Ngày nay, kết hợp **ADB (Android Debug Bridge)**, **Shizuku** và các cài đặt hệ thống có sẵn đã đáp ứng tới 90% nhu cầu tối ưu mà vẫn giữ máy nguyên bản.
+
+## 1. Gỡ ứng dụng hệ thống thừa an toàn với ADB
+
+Lệnh \`pm uninstall --user 0\` chỉ gỡ ứng dụng khỏi tài khoản người dùng hiện tại chứ không xóa tệp khỏi phân vùng hệ thống — nghĩa là bạn luôn có thể khôi phục lại trong 1 giây hoặc khi khôi phục cài đặt gốc:
+
+\`\`\`bash
+# Kiểm tra thiết bị đã kết nối
+adb devices
+
+# Tìm tên gói (package name) theo từ khóa
+adb shell pm list packages | grep -i facebook
+
+# Gỡ ứng dụng thừa cho user hiện tại (không cần root)
+adb shell pm uninstall -k --user 0 com.facebook.appmanager
+
+# Khôi phục lại nếu lỡ gỡ nhầm ứng dụng cần thiết
+adb shell cmd package install-existing com.facebook.appmanager
+\`\`\`
+
+> **Lưu ý an toàn**: Tuyệt đối không gỡ các gói lõi như \`SystemUI\`, \`WebView\`, \`Google Play Services\`, hoặc dịch vụ gọi điện/tin nhắn mặc định. Hãy luôn tra cứu công dụng gói trước khi gỡ (có thể tham khảo danh sách của Universal Android Debloater).
+
+## 2. Chặn quảng cáo & Theo dõi ở tầng mạng với Private DNS
+
+Vào *Cài đặt → Mạng & Internet → DNS riêng tư (Private DNS)* và điền máy chủ DNS hỗ trợ lọc quảng cáo/mã độc uy tín (ví dụ: \`dns.adguard-dns.com\` hoặc cấu hình NextDNS cá nhân). Giải pháp này không tốn pin như chạy app VPN lọc quảng cáo liên tục.
+
+## 3. Thói quen sử dụng giúp máy Android luôn bền và mượt
+
+- **Quản lý quyền định vị & chạy nền**: Chuyển ứng dụng ít dùng sang chế độ *Restricted (Hạn chế)* pin nền và chỉ cấp quyền vị trí *Chỉ khi dùng ứng dụng*.
+- **Giữ trống tối thiểu 15–20% bộ nhớ trong**: Bộ nhớ flash UFS cần không gian trống cho cơ chế TRIM và bộ đệm ghi; máy đầy 95% bộ nhớ sẽ giật lag rõ rệt.
+- **Cài đặt APK ngoài an toàn**: Chỉ tải từ nguồn mở tin cậy (F-Droid, GitHub Releases của tác giả) và luôn quét kiểm tra chữ ký/mã băm trước khi cấp quyền.
+        `
+      },
+      {
+        id: "nokia-symbian-os-kien-truc-va-gia-lap-eka2l1",
+        title: "Nokia Symbian OS (S60 đến Belle): Kiến trúc nhân EKA2, ứng dụng SIS/SISX và bảo tồn trên EKA2L1",
+        category: "Nokia Symbian OS",
+        level: "Chuyên sâu",
+        date: "2026-09-25",
+        tags: ["Nokia", "Symbian OS", "S60", "Symbian Belle", "EKA2L1", "Retro Tech"],
+        summary:
+          "Nhìn lại di sản kỹ thuật ấn tượng của Nokia Symbian OS — từ kiến trúc vi nhân thời gian thực EKA2 chạy đa nhiệm thật trên RAM vài chục MB đến cách cài ứng dụng SIS/SISX và chạy lại trên EKA2L1.",
+        content: `
+## Di sản kỹ thuật của một tượng đài di động
+
+Trước khi iOS và Android phổ cập, **Nokia Symbian OS** (đặc biệt là giao diện **S60** trên các dòng huyền thoại như N70, N73, N82, N95, E71, E72, 5800 XpressMusic cho tới **Symbian^3 / Anna / Belle** trên N8, E7, 808 PureView) đã đạt được điều đáng kinh ngạc: **đa nhiệm thực sự (true preemptive multitasking)**, quản lý tệp hoàn chỉnh và chạy mượt mà chỉ với 32MB–256MB RAM.
+
+## 1. Các thế hệ chính & Cấu trúc ổ đĩa Symbian
+
+| Phiên bản | Đại diện tiêu biểu | Kiến trúc nhân & Định dạng cài đặt |
+| --- | --- | --- |
+| **S60v1 / S60v2** | Nokia 7650, 6600, 7610, N70, N72 | Nhân **EKA1** • Gói \`.SIS\` chưa áp dụng Platform Security chặt |
+| **S60v3 / S60v5** | Nokia N73, N95, E71, E72, 5800, N97 | Nhân **EKA2** (thời gian thực) • Gói \`.SISX\` có ký chứng chỉ số |
+| **Symbian^3 / Anna / Belle** | Nokia N8, C7, E6, 701, 808 PureView | Nhân **EKA2** tối ưu cảm ứng đa điểm, tăng tốc đồ họa OpenGL ES 2.0 |
+
+Tương tự Windows/DOS, Symbian tổ chức hệ thống tệp theo ổ đĩa logic rất tường minh:
+- **\`Z:\\\` (ROM)**: Chứa toàn bộ lõi hệ điều hành và ứng dụng mặc định (chỉ đọc).
+- **\`C:\\\` (Bộ nhớ máy)**: Lưu cấu hình người dùng, tin nhắn và dữ liệu ứng dụng tại \`C:\\Private\` và \`C:\\Sys\\Bin\`.
+- **\`E:\\\` (Thẻ nhớ / Bộ nhớ chung)**: Nơi cài phần mềm, lưu ảnh, nhạc và bản sao lưu.
+
+## 2. Cơ chế chứng chỉ số (Platform Security) trên S60v3 trở lên
+
+Bắt đầu từ **Symbian OS 9.1 (S60v3)**, Symbian áp dụng mô hình phân quyền năng lực (*Capabilities* — tổng cộng 20 quyền như \`ReadDeviceData\`, \`AllFiles\`, \`TCB\`). Mỗi tệp \`.SISX\` phải được ký chứng chỉ hợp lệ mới cài được.
+
+Ngày nay khi máy chủ chứng chỉ của Nokia/Symbian đã ngừng hoạt động và chứng chỉ cũ hết hạn, người chơi máy cổ thường gặp lỗi *"Certificate expired"* hoặc *"Certificate error"*. Có 2 cách xử lý kỹ thuật phổ biến:
+
+1. **Lùi ngày hệ thống** về năm phát hành của ứng dụng (áp dụng cho app đã ký chính thức nhưng hết hạn chứng chỉ).
+2. **Mở khóa quyền cài đặt (ROMPatcher+ & InstallServer.exe)**: Bỏ qua bước kiểm tra chứng chỉ để cài các bản vá cộng đồng, ứng dụng mã nguồn mở (như X-plore, CorePlayer, JBak TaskMan, LCG Jukebox) và kích hoạt quyền truy cập \`C:\\Sys\` để tùy biến hệ thống.
+
+## 3. Bảo tồn & Trải nghiệm lại Symbian OS trên máy tính/Android bằng EKA2L1
+
+Nếu không có máy Nokia phần cứng bên cạnh, trình giả lập mã nguồn mở **EKA2L1** (viết bằng C++17) mô phỏng rất sát tầng kernel EKA1/EKA2 và máy chủ ứng dụng của Symbian:
+
+- Hỗ trợ chạy **S60v1, S60v2, S60v3, S60v5, Symbian^3** và cả kho game **N-Gage 1.0 / 2.0**.
+- Chỉ cần nạp bộ ROM/Firmware tương ứng của dòng máy (ví dụ Nokia N95, 5320 XpressMusic hoặc 5800), cấu hình ổ đĩa ảo \`C:\` / \`E:\` và cài tệp \`.SIS\` / \`.SISX\` như trên máy thật.
+- Là công cụ vô giá giúp lưu giữ ký ức công nghệ và nghiên cứu cách các kỹ sư thập niên 2000 tối ưu phần mềm trong điều kiện phần cứng cực kỳ hạn hẹp.
+        `
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       3. TỦ SÁCH, VĂN BẢN PHÁP LUẬT & CÔNG CỤ PHÙ HỢP 8 LĨNH VỰC
+       ------------------------------------------------------------------------- */
+    const RESOURCES = [
+      // --- Nhóm 1: Văn bản Pháp luật (Đất đai, Môi trường, Địa chất khoáng sản) ---
+      {
+        id: "luat-dat-dai-2024",
+        type: "Văn bản Pháp luật",
+        pick: "Hiệu lực 01/08/2024",
+        title: "Luật Đất đai 2024 (Số 31/2024/QH15)",
+        author: "Quốc hội nước CHXHCN Việt Nam",
+        note: "Văn bản gốc quan trọng nhất về quy hoạch sử dụng đất, bảng giá đất, thu hồi – bồi thường – tái định cư và điều kiện cấp Giấy chứng nhận quyền sử dụng đất. Tra cứu toàn văn trên CSDL Quốc gia VBPL.",
+        tags: ["Luật Đất đai", "Pháp luật"],
+        url: "https://vbpl.vn/"
+      },
+      {
+        id: "luat-bvmt-2020",
+        type: "Văn bản Pháp luật",
+        pick: "Nền tảng Môi trường",
+        title: "Luật Bảo vệ môi trường 2020 (72/2020/QH14) & NĐ 08/2022/NĐ-CP",
+        author: "Quốc hội & Chính phủ",
+        note: "Bộ đôi văn bản cốt lõi quy định phân loại 4 nhóm dự án đầu tư, lập thẩm định báo cáo ĐTM, cấp Giấy phép môi trường, quản lý chất thải và quan trắc tự động.",
+        tags: ["Môi trường", "ĐTM", "GPMT"],
+        url: "https://vbpl.vn/"
+      },
+      {
+        id: "luat-dia-chat-khoang-san-2024",
+        type: "Văn bản Pháp luật",
+        pick: "Hiệu lực 01/07/2025",
+        title: "Luật Địa chất và Khoáng sản 2024 (Số 54/2024/QH15)",
+        author: "Quốc hội nước CHXHCN Việt Nam",
+        note: "Thay thế Luật Khoáng sản 2010; quy định toàn diện về điều tra cơ bản địa chất, phân 4 nhóm khoáng sản tại Điều 6, đấu giá quyền khai thác và đóng cửa mỏ.",
+        tags: ["Địa chất Khoáng sản", "Pháp luật"],
+        url: "https://vbpl.vn/"
+      },
+
+      // --- Nhóm 2: Sách chuyên ngành ---
+      {
+        id: "giao-trinh-luat-dat-dai-moi-truong",
+        type: "Sách chuyên ngành",
+        pick: "Giáo trình chuẩn",
+        title: "Giáo trình Luật Đất đai & Giáo trình Luật Môi trường",
+        author: "Trường Đại học Luật Hà Nội (NXB Tư pháp)",
+        note: "Bộ giáo trình hệ thống hóa rõ ràng lý luận pháp lý về sở hữu toàn dân đối với đất đai, cơ chế giải quyết tranh chấp đất đai và trách nhiệm pháp lý trong bảo vệ môi trường.",
+        tags: ["Luật Đất đai", "Môi trường"],
+        url: "https://hlu.edu.vn/"
+      },
+      {
+        id: "earth-portrait-of-a-planet",
+        type: "Sách chuyên ngành",
+        pick: "Kinh điển Địa chất",
+        title: "Earth: Portrait of a Planet (Địa chất đại cương)",
+        author: "Stephen Marshak • W. W. Norton",
+        note: "Cuốn sách địa chất trực quan và xuất sắc nhất cho cả người mới lẫn người làm nghề: kiến tạo mảng, khoáng vật học, đá magma – trầm tích – biến chất và hình thành mỏ khoáng sản.",
+        tags: ["Địa chất Khoáng sản", "Khoa học Trái Đất"],
+        url: "https://wwnorton.com/"
+      },
+      {
+        id: "windows-internals",
+        type: "Sách chuyên ngành",
+        pick: "Chuyên sâu Windows",
+        title: "Windows Internals (7th Edition, Part 1 & Part 2)",
+        author: "Pavel Yosifovich, Alex Ionescu, Mark Russinovich, David Solomon",
+        note: "Bộ sách kinh điển giải phẫu toàn bộ kiến trúc hệ điều hành Windows: tiến trình, luồng, quản lý bộ nhớ ảo, hệ thống tệp NTFS, bảo mật và cơ chế khởi động.",
+        tags: ["Máy tính Windows", "Hệ điều hành"],
+        url: "https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals"
+      },
+      {
+        id: "symbian-os-internals",
+        type: "Sách chuyên ngành",
+        pick: "Tư liệu quý hiếm",
+        title: "Symbian OS Internals: Real-time Kernel Programming",
+        author: "Jane Sales • Symbian Press / Wiley (2005)",
+        note: "Cuốn sách hiếm có đi sâu vào kiến trúc nhân thời gian thực EKA2 của Nokia Symbian OS, cách hệ điều hành chạy đa nhiệm mượt mà trên phần cứng di động cực kỳ hạn chế.",
+        tags: ["Nokia Symbian OS", "Kernel EKA2"],
+        url: "https://openlibrary.org/books/OL3403185M/Symbian_OS_internals"
+      },
+
+      // --- Nhóm 3: Tài liệu chính thức ---
+      {
+        id: "apple-platform-security",
+        type: "Tài liệu Chính thức",
+        pick: "Chuẩn Apple",
+        title: "Apple Platform Security Guide",
+        author: "Apple Inc.",
+        note: "Tài liệu kỹ thuật chính thức mô tả chi tiết phần cứng Secure Enclave, mã hóa hệ thống tệp iOS, bảo mật Face ID/Touch ID, iCloud và bảo vệ ứng dụng.",
+        tags: ["iOS", "Bảo mật"],
+        url: "https://support.apple.com/guide/security/welcome/web"
+      },
+      {
+        id: "iphone-user-guide",
+        type: "Tài liệu Chính thức",
+        pick: "Tra cứu nhanh",
+        title: "Hướng dẫn sử dụng iPhone (iOS User Guide)",
+        author: "Apple Support",
+        note: "Cẩm nang chính hãng tiếng Việt/Anh luôn cập nhật theo từng phiên bản iOS mới nhất, đặc biệt hữu ích cho phần Shortcuts, Focus, sao lưu và quản lý pin.",
+        tags: ["iOS", "Hướng dẫn"],
+        url: "https://support.apple.com/guide/iphone/welcome/ios"
+      },
+      {
+        id: "android-adb-docs",
+        type: "Tài liệu Chính thức",
+        pick: "Bắt buộc biết",
+        title: "Android Debug Bridge (ADB) & Tài liệu Android TV",
+        author: "Android Developers",
+        note: "Tài liệu chuẩn về bộ lệnh ADB qua USB và Wi-Fi để cài/gỡ APK, chẩn đoán log và tinh chỉnh sâu cả điện thoại Android lẫn thiết bị Android TV / Google TV.",
+        tags: ["Điện thoại Android", "Android TV", "ADB"],
+        url: "https://developer.android.com/studio/command-line/adb"
+      },
+
+      // --- Nhóm 4: Công cụ & Lưu trữ thực hành ---
+      {
+        id: "windows-sysinternals",
+        type: "Công cụ & Lưu trữ",
+        pick: "Dùng hằng ngày",
+        title: "Windows Sysinternals Suite",
+        author: "Microsoft Learn",
+        note: "Bộ tiện ích gọn nhẹ chính chủ Microsoft (Process Explorer, Autoruns, Process Monitor, RAMMap) giúp soi tiến trình, dọn khởi động và bắt bệnh Windows chính xác.",
+        tags: ["Máy tính Windows", "Chẩn đoán"],
+        url: "https://learn.microsoft.com/en-us/sysinternals/"
+      },
+      {
+        id: "eka2l1-emulator",
+        type: "Công cụ & Lưu trữ",
+        pick: "Bảo tồn Symbian",
+        title: "EKA2L1 — Trình giả lập Nokia Symbian OS & N-Gage",
+        author: "Dự án mã nguồn mở (GitHub)",
+        note: "Trình giả lập đa nền tảng (Windows/Android/Linux) hỗ trợ S60v1, S60v2, S60v3, S60v5, Symbian^3 và kho game N-Gage, đi kèm Wiki hướng dẫn nạp ROM và cài tệp SIS/SISX.",
+        tags: ["Nokia Symbian OS", "Giả lập"],
+        url: "https://github.com/EKA2L1/EKA2L1"
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE & UTILITIES
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      theme: "pk_site_theme_v1",
+      bookmarks: "pk_site_bookmarks_v1",
+      customArticles: "pk_site_custom_articles_v1",
+      fontScale: "pk_site_font_scale_v1"
+    };
+
+    const state = {
+      search: "",
+      category: "Tất cả",
+      sort: "newest",
+      view: "list",
+      onlySaved: false,
+      resourceTab: "Tất cả",
+      activeArticleId: null,
+      bookmarks: loadJSON(STORAGE_KEYS.bookmarks, []),
+      customArticles: loadJSON(STORAGE_KEYS.customArticles, []),
+      fontScale: parseFloat(localStorage.getItem(STORAGE_KEYS.fontScale) || "1")
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+    }
+
+    function getAllArticles() {
+      return [...state.customArticles, ...DEFAULT_ARTICLES];
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateVN(isoDate) {
+      if (!isoDate) return "";
+      const [y, m, d] = isoDate.split("-");
+      if (!y || !m || !d) return isoDate;
+      return `${d}/${m}/${y}`;
+    }
+
+    function estimateReadingMinutes(text) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / 190));
+    }
+
+    function slugify(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "ghi-chu";
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* =========================================================================
+       LIGHTWEIGHT MARKDOWN RENDERER (SAFE, WITH TOC EXTRACTION & COPY CODE)
+       ========================================================================= */
+    function renderMarkdown(md) {
+      const toc = [];
+      const codeBlocks = [];
+
+      // 1. Tách các khối code fence trước khi xử lý dòng
+      let text = String(md || "").replace(/\r\n/g, "\n").trim();
+      text = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push({ lang: lang || "code", code: code.replace(/\n$/, "") });
+        return `@@CODEBLOCK_${idx}@@`;
+      });
+
+      const lines = text.split("\n");
+      const out = [];
+      let i = 0;
+
+      function formatInline(raw) {
+        let s = escapeHTML(raw);
+        // Inline code
+        const inlineCodes = [];
+        s = s.replace(/`([^`]+)`/g, (_, c) => {
+          const id = inlineCodes.length;
+          inlineCodes.push(`<code>${c}</code>`);
+          return `@@IC_${id}@@`;
+        });
+        // Links [label](url)
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        // Bold & Italic
+        s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        // Restore inline codes
+        s = s.replace(/@@IC_(\d+)@@/g, (_, id) => inlineCodes[Number(id)]);
+        return s;
+      }
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          i++;
+          continue;
+        }
+
+        // Code block placeholder
+        const cbMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/);
+        if (cbMatch) {
+          const cb = codeBlocks[Number(cbMatch[1])];
+          out.push(
+            `<div class="code-block-wrap">` +
+              `<div class="code-block-head"><span>${escapeHTML(cb.lang)}</span><button type="button" class="copy-code-btn" data-copy-code="${cbMatch[1]}">Sao chép</button></div>` +
+              `<pre><code>${escapeHTML(cb.code)}</code></pre>` +
+            `</div>`
+          );
+          i++;
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^---+$/.test(trimmed)) {
+          out.push("<hr />");
+          i++;
+          continue;
+        }
+
+        // Headings (## and ###)
+        const hMatch = trimmed.match(/^(#{2,3})\s+(.+)$/);
+        if (hMatch) {
+          const level = hMatch[1].length;
+          const titleText = hMatch[2].trim();
+          const headingId = `sec-${toc.length + 1}-${slugify(titleText)}`;
+          toc.push({ id: headingId, text: titleText, level });
+          out.push(`<h${level} id="${headingId}">${formatInline(titleText)}</h${level}>`);
+          i++;
+          continue;
+        }
+
+        // Blockquote
+        if (trimmed.startsWith(">")) {
+          const quoteLines = [];
+          while (i < lines.length && lines[i].trim().startsWith(">")) {
+            quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+            i++;
+          }
+          out.push(`<blockquote><p>${formatInline(quoteLines.join(" "))}</p></blockquote>`);
+          continue;
+        }
+
+        // Markdown Table
+        if (trimmed.startsWith("|") && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+          const parseRow = (row) =>
+            row
+              .trim()
+              .replace(/^\||\|$/g, "")
+              .split("|")
+              .map((cell) => cell.trim());
+
+          const headers = parseRow(lines[i]);
+          i += 2; // bỏ qua header và dòng phân cách
+          const rows = [];
+          while (i < lines.length && lines[i].trim().startsWith("|")) {
+            rows.push(parseRow(lines[i]));
+            i++;
+          }
+          let tableHtml = "<table><thead><tr>";
+          headers.forEach((h) => (tableHtml += `<th>${formatInline(h)}</th>`));
+          tableHtml += "</tr></thead><tbody>";
+          rows.forEach((r) => {
+            tableHtml += "<tr>";
+            r.forEach((cell) => (tableHtml += `<td>${formatInline(cell)}</td>`));
+            tableHtml += "</tr>";
+          });
+          tableHtml += "</tbody></table>";
+          out.push(tableHtml);
+          continue;
+        }
+
+        // Unordered list
+        if (/^[-*]\s+/.test(trimmed)) {
+          const items = [];
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
+            i++;
+          }
+          out.push(`<ul>${items.map((it) => `<li>${formatInline(it)}</li>`).join("")}</ul>`);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\d+\.\s+/.test(trimmed)) {
+          const items = [];
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+            i++;
+          }
+          out.push(`<ol>${items.map((it) => `<li>${formatInline(it)}</li>`).join("")}</ol>`);
+          continue;
+        }
+
+        // Paragraph
+        const paraLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !/^(#{2,3}\s|[-*]\s|\d+\.\s|>|---+$|\||@@CODEBLOCK_)/.test(lines[i].trim())
+        ) {
+          paraLines.push(lines[i].trim());
+          i++;
+        }
+        out.push(`<p>${formatInline(paraLines.join(" "))}</p>`);
+      }
+
+      return { html: out.join("\n"), toc, codeBlocks };
+    }
+
+    /* =========================================================================
+       THEME & SITE CONFIG INITIALIZATION
+       ========================================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(STORAGE_KEYS.theme, theme);
+      document.getElementById("themeIconSun").style.display = theme === "dark" ? "block" : "none";
+      document.getElementById("themeIconMoon").style.display = theme === "dark" ? "none" : "block";
+    }
+
+    function applyFontScale() {
+      const clamped = Math.min(1.25, Math.max(0.88, state.fontScale));
+      state.fontScale = clamped;
+      document.documentElement.style.setProperty("--reader-font-scale", String(clamped));
+      localStorage.setItem(STORAGE_KEYS.fontScale, String(clamped));
+    }
+
+    function renderSiteConfig() {
+      document.title = `${SITE_CONFIG.siteName} — ${SITE_CONFIG.author.name}`;
+      document.getElementById("brandMark").textContent = SITE_CONFIG.brandMark;
+      document.getElementById("brandName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("heroKicker").textContent = SITE_CONFIG.kicker;
+      document.getElementById("heroHeadline").textContent = SITE_CONFIG.headline;
+      document.getElementById("heroDesc").textContent = SITE_CONFIG.description;
+      document.getElementById("authorAvatar").textContent = SITE_CONFIG.author.initials;
+      document.getElementById("authorName").textContent = SITE_CONFIG.author.name;
+      document.getElementById("authorRole").textContent = SITE_CONFIG.author.role;
+      document.getElementById("aboutParagraph1").textContent = SITE_CONFIG.author.about;
+
+      const year = new Date().getFullYear();
+      document.getElementById("footerCopyright").textContent = `© ${year} ${SITE_CONFIG.author.name} — ${SITE_CONFIG.siteName}`;
+      document.getElementById("footerLinks").innerHTML = SITE_CONFIG.author.links
+        .map((l) => `<a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)}</a>`)
+        .join("");
+    }
+
+    function renderStats() {
+      const articles = getAllArticles();
+      const topics = new Set(articles.map((a) => a.category));
+      document.getElementById("statArticles").textContent = articles.length;
+      document.getElementById("statTopics").textContent = topics.size;
+      document.getElementById("statResources").textContent = RESOURCES.length;
+      document.getElementById("savedCount").textContent = state.bookmarks.length;
+    }
+
+    /* =========================================================================
+       FEATURED ARTICLE
+       ========================================================================= */
+    function renderFeatured() {
+      const articles = getAllArticles();
+      const featured = articles.find((a) => a.featured) || articles[0];
+      if (!featured) return;
+
+      const mins = estimateReadingMinutes(featured.content);
+      document.getElementById("featuredUpdated").textContent = `Cập nhật ${formatDateVN(featured.date)}`;
+
+      const highlights = featured.highlights && featured.highlights.length
+        ? featured.highlights
+        : featured.tags.map((t) => `Chủ đề liên quan: #${t}`);
+
+      document.getElementById("featuredContainer").innerHTML = `
+        <article class="featured-card" data-open-article="${escapeHTML(featured.id)}" tabindex="0">
+          <div>
+            <div class="article-meta-row">
+              <span class="category-badge">${escapeHTML(featured.category)}</span>
+              <span class="level-badge">${escapeHTML(featured.level || "Chuyên sâu")}</span>
+              <span>•</span>
+              <span>${mins} phút đọc</span>
+            </div>
+            <h3 class="featured-title">${escapeHTML(featured.title)}</h3>
+            <p class="featured-excerpt">${escapeHTML(featured.summary)}</p>
+            <span class="read-more-link">
+              Đọc toàn bộ bài viết
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="featured-highlights">
+            <div>
+              <div class="highlights-label">Điểm cốt lõi trong bài</div>
+              <ul class="highlights-list">
+                ${highlights.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="tag-list">
+              ${featured.tags.map((t) => `<span class="tag">#${escapeHTML(t)}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* =========================================================================
+       KNOWLEDGE ARCHIVE (FILTERING, SORTING, LIST & GRID VIEWS)
+       ========================================================================= */
+    function renderCategoryPills() {
+      const articles = getAllArticles();
+      const counts = { "Tất cả": articles.length };
+      articles.forEach((a) => {
+        counts[a.category] = (counts[a.category] || 0) + 1;
+      });
+
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = Object.entries(counts)
+        .map(
+          ([cat, count]) => `
+          <button class="pill ${state.category === cat ? "active" : ""}" data-category="${escapeHTML(cat)}">
+            <span>${escapeHTML(cat)}</span>
+            <span class="pill-count">${count}</span>
+          </button>`
+        )
+        .join("");
+    }
+
+    function getFilteredArticles() {
+      const q = state.search.trim().toLowerCase();
+      let list = getAllArticles().filter((a) => {
+        if (state.onlySaved && !state.bookmarks.includes(a.id)) return false;
+        if (state.category !== "Tất cả" && a.category !== state.category) return false;
+        if (!q) return true;
+        const haystack = [a.title, a.summary, a.category, ...(a.tags || []), a.content].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "newest") return (b.date || "").localeCompare(a.date || "");
+        if (state.sort === "oldest") return (a.date || "").localeCompare(b.date || "");
+        if (state.sort === "reading-asc") return estimateReadingMinutes(a.content) - estimateReadingMinutes(b.content);
+        if (state.sort === "reading-desc") return estimateReadingMinutes(b.content) - estimateReadingMinutes(a.content);
+        return 0;
+      });
+
+      return list;
+    }
+
+    function bookmarkSVG(saved) {
+      return saved
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
+    }
+
+    function renderArticles() {
+      const container = document.getElementById("articlesContainer");
+      const list = getFilteredArticles();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Không tìm thấy bài viết phù hợp</h3>
+            <p style="margin:0 0 16px;">Thử đổi từ khóa tìm kiếm hoặc chuyển về danh mục <strong>Tất cả</strong>.</p>
+            <button class="icon-btn" id="resetFiltersBtn">Đặt lại bộ lọc</button>
+          </div>
+        `;
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+          state.search = "";
+          state.category = "Tất cả";
+          state.onlySaved = false;
+          document.getElementById("articleSearchInput").value = "";
+          document.getElementById("clearSearchBtn").classList.remove("visible");
+          document.getElementById("savedFilterBtn").classList.remove("active");
+          renderCategoryPills();
+          renderArticles();
+        });
+        return;
+      }
+
+      if (state.view === "list") {
+        container.innerHTML = `<div class="articles-list">${list
+          .map((a) => {
+            const mins = estimateReadingMinutes(a.content);
+            const saved = state.bookmarks.includes(a.id);
+            return `
+              <article class="article-row" data-open-article="${escapeHTML(a.id)}">
+                <div class="article-row-date">
+                  <span>${formatDateVN(a.date)}</span>
+                  <span>${mins} phút đọc</span>
+                  ${a.isCustom ? `<span style="color:var(--accent);">• Tự viết</span>` : ""}
+                </div>
+                <div>
+                  <h3 class="article-row-title">${escapeHTML(a.title)}</h3>
+                  <p class="article-row-excerpt">${escapeHTML(a.summary)}</p>
+                  <div class="tag-list">
+                    ${(a.tags || []).map((t) => `<span class="tag">#${escapeHTML(t)}</span>`).join("")}
+                  </div>
+                </div>
+                <div class="article-row-right">
+                  <span class="category-badge">${escapeHTML(a.category)}</span>
+                  <button class="bookmark-mini ${saved ? "saved" : ""}" data-toggle-bookmark="${escapeHTML(a.id)}" title="${saved ? "Bỏ đánh dấu" : "Đánh dấu để đọc lại"}">
+                    ${bookmarkSVG(saved)}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("")}</div>`;
+      } else {
+        container.innerHTML = `<div class="articles-grid">${list
+          .map((a) => {
+            const mins = estimateReadingMinutes(a.content);
+            const saved = state.bookmarks.includes(a.id);
+            return `
+              <article class="article-card" data-open-article="${escapeHTML(a.id)}">
+                <div>
+                  <div class="article-meta-row" style="justify-content:space-between;margin-bottom:4px;">
+                    <span class="category-badge">${escapeHTML(a.category)}</span>
+                    <button class="bookmark-mini ${saved ? "saved" : ""}" data-toggle-bookmark="${escapeHTML(a.id)}" title="${saved ? "Bỏ đánh dấu" : "Đánh dấu"}">
+                      ${bookmarkSVG(saved)}
+                    </button>
+                  </div>
+                  <h3 class="article-card-title">${escapeHTML(a.title)}</h3>
+                  <p class="article-card-excerpt">${escapeHTML(a.summary)}</p>
+                </div>
+                <div>
+                  <div class="tag-list" style="margin-bottom:14px;">
+                    ${(a.tags || []).slice(0, 3).map((t) => `<span class="tag">#${escapeHTML(t)}</span>`).join("")}
+                  </div>
+                  <div class="article-card-footer">
+                    <span>${formatDateVN(a.date)}</span>
+                    <span>${mins} phút đọc</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("")}</div>`;
+      }
+    }
+
+    /* =========================================================================
+       CURATED RESOURCES
+       ========================================================================= */
+    function renderResources() {
+      const types = ["Tất cả", ...new Set(RESOURCES.map((r) => r.type))];
+      document.getElementById("resourceTabs").innerHTML = types
+        .map((t) => {
+          const count = t === "Tất cả" ? RESOURCES.length : RESOURCES.filter((r) => r.type === t).length;
+          return `
+            <button class="pill ${state.resourceTab === t ? "active" : ""}" data-resource-tab="${escapeHTML(t)}">
+              <span>${escapeHTML(t)}</span>
+              <span class="pill-count">${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const filtered =
+        state.resourceTab === "Tất cả"
+          ? RESOURCES
+          : RESOURCES.filter((r) => r.type === state.resourceTab);
+
+      document.getElementById("resourcesContainer").innerHTML = filtered
+        .map(
+          (r) => `
+          <article class="resource-card">
+            <div>
+              <div class="resource-top">
+                <span class="resource-type">${escapeHTML(r.type)}</span>
+                ${r.pick ? `<span class="resource-pick">${escapeHTML(r.pick)}</span>` : ""}
+              </div>
+              <h3 class="resource-title" style="margin-top:10px;">${escapeHTML(r.title)}</h3>
+              <div class="resource-author">${escapeHTML(r.author)}</div>
+              <p class="resource-note">${escapeHTML(r.note)}</p>
+            </div>
+            <div class="resource-footer">
+              <div class="tag-list">
+                ${(r.tags || []).map((t) => `<span class="tag">${escapeHTML(t)}</span>`).join("")}
+              </div>
+              <a class="resource-link" href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer">
+                Xem
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    /* =========================================================================
+       ARTICLE READER OVERLAY
+       ========================================================================= */
+    let currentCodeBlocks = [];
+
+    function openArticle(articleId, pushHash = true) {
+      const articles = getAllArticles();
+      const article = articles.find((a) => a.id === articleId);
+      if (!article) return;
+
+      state.activeArticleId = article.id;
+      const mins = estimateReadingMinutes(article.content);
+      const { html, toc, codeBlocks } = renderMarkdown(article.content);
+      currentCodeBlocks = codeBlocks;
+
+      document.getElementById("readerTopTitle").textContent = article.title;
+      document.getElementById("readerHeader").innerHTML = `
+        <div class="article-meta-row">
+          <span class="category-badge">${escapeHTML(article.category)}</span>
+          <span class="level-badge">${escapeHTML(article.level || "Ghi chú")}</span>
+          <span>•</span>
+          <span>${formatDateVN(article.date)}</span>
+          <span>•</span>
+          <span>${mins} phút đọc</span>
+        </div>
+        <h1 class="reader-title">${escapeHTML(article.title)}</h1>
+        <p class="reader-summary">${escapeHTML(article.summary)}</p>
+        <div class="tag-list">
+          ${(article.tags || []).map((t) => `<span class="tag">#${escapeHTML(t)}</span>`).join("")}
+        </div>
+      `;
+
+      document.getElementById("readerBody").innerHTML = html;
+
+      // Table of Contents
+      const tocBox = document.getElementById("tocBox");
+      const tocList = document.getElementById("tocList");
+      if (toc.length > 0) {
+        tocBox.style.display = "block";
+        tocList.innerHTML = toc
+          .map(
+            (item) => `
+            <li class="${item.level === 3 ? "toc-h3" : ""}">
+              <a href="#${escapeHTML(item.id)}" data-toc-target="${escapeHTML(item.id)}">${escapeHTML(item.text)}</a>
+            </li>
+          `
+          )
+          .join("");
+      } else {
+        tocBox.style.display = "none";
+      }
+
+      // Related articles
+      const related = articles
+        .filter((a) => a.id !== article.id)
+        .sort((a, b) => {
+          const scoreA = (a.category === article.category ? 2 : 0) + (a.tags || []).filter((t) => (article.tags || []).includes(t)).length;
+          const scoreB = (b.category === article.category ? 2 : 0) + (b.tags || []).filter((t) => (article.tags || []).includes(t)).length;
+          return scoreB - scoreA;
+        })
+        .slice(0, 2);
+
+      const relatedSection = document.getElementById("relatedSection");
+      if (related.length > 0) {
+        relatedSection.style.display = "block";
+        document.getElementById("relatedGrid").innerHTML = related
+          .map(
+            (r) => `
+            <div class="related-card" data-open-article="${escapeHTML(r.id)}">
+              <span class="category-badge">${escapeHTML(r.category)}</span>
+              <h4>${escapeHTML(r.title)}</h4>
+            </div>
+          `
+          )
+          .join("");
+      } else {
+        relatedSection.style.display = "none";
+      }
+
+      // Delete button only for custom browser-saved notes
+      document.getElementById("deleteCustomArticleBtn").style.display = article.isCustom ? "inline-flex" : "none";
+
+      updateReaderBookmarkUI();
+
+      const overlay = document.getElementById("readerOverlay");
+      overlay.classList.add("open");
+      overlay.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      document.getElementById("readingProgress").style.width = "0%";
+
+      if (pushHash) {
+        history.pushState({ articleId: article.id }, "", `#bai-viet/${encodeURIComponent(article.id)}`);
+      }
+    }
+
+    function closeArticle(updateHash = true) {
+      const overlay = document.getElementById("readerOverlay");
+      if (!overlay.classList.contains("open")) return;
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+      document.getElementById("readingProgress").style.width = "0%";
+      state.activeArticleId = null;
+
+      if (updateHash && location.hash.startsWith("#bai-viet/")) {
+        history.pushState({}, "", "#kien-thuc");
+      }
+    }
+
+    function updateReaderBookmarkUI() {
+      if (!state.activeArticleId) return;
+      const saved = state.bookmarks.includes(state.activeArticleId);
+      const btn = document.getElementById("readerBookmarkBtn");
+      document.getElementById("readerBookmarkText").textContent = saved ? "Đã lưu" : "Lưu bài";
+      btn.style.color = saved ? "var(--accent)" : "";
+      btn.style.borderColor = saved ? "var(--accent)" : "";
+    }
+
+    function toggleBookmark(articleId) {
+      const idx = state.bookmarks.indexOf(articleId);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast("Đã bỏ khỏi danh sách lưu");
+      } else {
+        state.bookmarks.push(articleId);
+        showToast("Đã lưu bài viết để đọc lại");
+      }
+      saveJSON(STORAGE_KEYS.bookmarks, state.bookmarks);
+      renderStats();
+      renderArticles();
+      updateReaderBookmarkUI();
+    }
+
+    /* =========================================================================
+       QUICK SEARCH PALETTE (CTRL+K)
+       ========================================================================= */
+    function openSearchModal() {
+      const modal = document.getElementById("searchModal");
+      const input = document.getElementById("cmdSearchInput");
+      modal.classList.add("open");
+      input.value = "";
+      renderCmdResults("");
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closeSearchModal() {
+      document.getElementById("searchModal").classList.remove("open");
+    }
+
+    function renderCmdResults(query) {
+      const q = query.trim().toLowerCase();
+      const articles = getAllArticles().filter((a) => {
+        if (!q) return true;
+        return [a.title, a.summary, a.category, ...(a.tags || [])].join(" ").toLowerCase().includes(q);
+      });
+      const resources = RESOURCES.filter((r) => {
+        if (!q) return true;
+        return [r.title, r.author, r.type, r.note, ...(r.tags || [])].join(" ").toLowerCase().includes(q);
+      });
+
+      const parts = [];
+      if (articles.length > 0) {
+        parts.push(`<div class="cmd-group-label">Bài viết kiến thức (${articles.length})</div>`);
+        articles.slice(0, 6).forEach((a) => {
+          parts.push(`
+            <div class="cmd-item" data-cmd-article="${escapeHTML(a.id)}">
+              <div>
+                <div class="cmd-item-title">${escapeHTML(a.title)}</div>
+                <div class="cmd-item-sub">${escapeHTML(a.category)} • ${estimateReadingMinutes(a.content)} phút đọc</div>
+              </div>
+              <span class="kbd">Đọc</span>
+            </div>
+          `);
+        });
+      }
+
+      if (resources.length > 0) {
+        parts.push(`<div class="cmd-group-label">Sách &amp; Công cụ (${resources.length})</div>`);
+        resources.slice(0, 5).forEach((r) => {
+          parts.push(`
+            <a class="cmd-item" href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="cmd-item-title">${escapeHTML(r.title)}</div>
+                <div class="cmd-item-sub">${escapeHTML(r.type)} • ${escapeHTML(r.author)}</div>
+              </div>
+              <span class="kbd">Mở ↗</span>
+            </a>
+          `);
+        });
+      }
+
+      if (parts.length === 0) {
+        parts.push(`<div style="padding:28px;text-align:center;color:var(--ink-muted);">Không tìm thấy kết quả cho "${escapeHTML(query)}"</div>`);
+      }
+
+      document.getElementById("cmdResults").innerHTML = parts.join("");
+    }
+
+    /* =========================================================================
+       NOTE COMPOSER (+ VIẾT GHI CHÚ)
+       ========================================================================= */
+    function openComposerModal() {
+      document.getElementById("composerModal").classList.add("open");
+      setTimeout(() => document.getElementById("noteTitle").focus(), 20);
+    }
+
+    function closeComposerModal() {
+      document.getElementById("composerModal").classList.remove("open");
+    }
+
+    function buildArticleFromForm() {
+      const title = document.getElementById("noteTitle").value.trim();
+      const category = document.getElementById("noteCategory").value.trim() || "Ghi chú";
+      const level = document.getElementById("noteLevel").value;
+      const tags = document
+        .getElementById("noteTags")
+        .value.split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const summary = document.getElementById("noteSummary").value.trim();
+      const content = document.getElementById("noteContent").value.trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      return {
+        id: `${slugify(title)}-${Date.now().toString(36).slice(-4)}`,
+        title,
+        category,
+        level,
+        date: today,
+        tags: tags.length ? tags : [category],
+        summary,
+        content,
+        isCustom: true
+      };
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    function bindEvents() {
+      // Theme toggle
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // Search input in archive
+      const searchInput = document.getElementById("articleSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        clearBtn.classList.toggle("visible", state.search.length > 0);
+        renderArticles();
+      });
+      clearBtn.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        clearBtn.classList.remove("visible");
+        renderArticles();
+      });
+
+      // Sort & View toggle
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderArticles();
+      });
+
+      document.getElementById("viewListBtn").addEventListener("click", () => {
+        state.view = "list";
+        document.getElementById("viewListBtn").classList.add("active");
+        document.getElementById("viewGridBtn").classList.remove("active");
+        renderArticles();
+      });
+
+      document.getElementById("viewGridBtn").addEventListener("click", () => {
+        state.view = "grid";
+        document.getElementById("viewGridBtn").classList.add("active");
+        document.getElementById("viewListBtn").classList.remove("active");
+        renderArticles();
+      });
+
+      // Saved filter toggle
+      document.getElementById("savedFilterBtn").addEventListener("click", (e) => {
+        state.onlySaved = !state.onlySaved;
+        e.currentTarget.classList.toggle("active", state.onlySaved);
+        renderArticles();
+      });
+
+      // Category pills delegation
+      document.getElementById("categoryPills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-category]");
+        if (!btn) return;
+        state.category = btn.getAttribute("data-category");
+        renderCategoryPills();
+        renderArticles();
+      });
+
+      // Resource tabs delegation
+      document.getElementById("resourceTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-resource-tab]");
+        if (!btn) return;
+        state.resourceTab = btn.getAttribute("data-resource-tab");
+        renderResources();
+      });
+
+      // Open article & Bookmark click delegation
+      document.addEventListener("click", (e) => {
+        const bmBtn = e.target.closest("[data-toggle-bookmark]");
+        if (bmBtn) {
+          e.stopPropagation();
+          toggleBookmark(bmBtn.getAttribute("data-toggle-bookmark"));
+          return;
+        }
+
+        const copyCodeBtn = e.target.closest("[data-copy-code]");
+        if (copyCodeBtn) {
+          const idx = Number(copyCodeBtn.getAttribute("data-copy-code"));
+          const cb = currentCodeBlocks[idx];
+          if (cb && navigator.clipboard) {
+            navigator.clipboard.writeText(cb.code).then(() => {
+              copyCodeBtn.textContent = "Đã chép ✓";
+              setTimeout(() => (copyCodeBtn.textContent = "Sao chép"), 1600);
+            });
+          }
+          return;
+        }
+
+        const tocLink = e.target.closest("[data-toc-target]");
+        if (tocLink) {
+          e.preventDefault();
+          const targetId = tocLink.getAttribute("data-toc-target");
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+        const cmdArticle = e.target.closest("[data-cmd-article]");
+        if (cmdArticle) {
+          closeSearchModal();
+          openArticle(cmdArticle.getAttribute("data-cmd-article"));
+          return;
+        }
+
+        const openEl = e.target.closest("[data-open-article]");
+        if (openEl) {
+          openArticle(openEl.getAttribute("data-open-article"));
+        }
+      });
+
+      // Reader controls
+      document.getElementById("closeReaderBtn").addEventListener("click", () => closeArticle(true));
+      document.getElementById("readerBookmarkBtn").addEventListener("click", () => {
+        if (state.activeArticleId) toggleBookmark(state.activeArticleId);
+      });
+      document.getElementById("fontDecBtn").addEventListener("click", () => {
+        state.fontScale = +(state.fontScale - 0.08).toFixed(2);
+        applyFontScale();
+      });
+      document.getElementById("fontIncBtn").addEventListener("click", () => {
+        state.fontScale = +(state.fontScale + 0.08).toFixed(2);
+        applyFontScale();
+      });
+
+      document.getElementById("deleteCustomArticleBtn").addEventListener("click", () => {
+        if (!state.activeArticleId) return;
+        if (!confirm("Bạn có chắc muốn xóa ghi chú tự viết này khỏi trình duyệt?")) return;
+        state.customArticles = state.customArticles.filter((a) => a.id !== state.activeArticleId);
+        saveJSON(STORAGE_KEYS.customArticles, state.customArticles);
+        closeArticle(true);
+        renderAll();
+        showToast("Đã xóa ghi chú");
+      });
+
+      // Reading progress bar & active TOC highlight
+      const readerOverlay = document.getElementById("readerOverlay");
+      readerOverlay.addEventListener("scroll", () => {
+        const scrollTop = readerOverlay.scrollTop;
+        const maxScroll = readerOverlay.scrollHeight - readerOverlay.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+        document.getElementById("readingProgress").style.width = `${pct}%`;
+      });
+
+      // Command palette modal
+      document.getElementById("openSearchBtn").addEventListener("click", openSearchModal);
+      document.getElementById("searchModal").addEventListener("click", (e) => {
+        if (e.target.id === "searchModal") closeSearchModal();
+      });
+      document.getElementById("cmdSearchInput").addEventListener("input", (e) => {
+        renderCmdResults(e.target.value);
+      });
+
+      // Composer modal
+      document.getElementById("openComposerBtn").addEventListener("click", openComposerModal);
+      document.getElementById("closeComposerBtn").addEventListener("click", closeComposerModal);
+      document.getElementById("composerModal").addEventListener("click", (e) => {
+        if (e.target.id === "composerModal") closeComposerModal();
+      });
+
+      document.getElementById("composerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const article = buildArticleFromForm();
+        if (!article.title || !article.content) return;
+        state.customArticles.unshift(article);
+        saveJSON(STORAGE_KEYS.customArticles, state.customArticles);
+        e.target.reset();
+        closeComposerModal();
+        renderAll();
+        showToast("Đã lưu ghi chú mới!");
+        openArticle(article.id);
+      });
+
+      document.getElementById("copyArticleSnippetBtn").addEventListener("click", () => {
+        const article = buildArticleFromForm();
+        if (!article.title) {
+          showToast("Hãy nhập ít nhất tiêu đề trước khi sao chép mã");
+          return;
+        }
+        const cleanObj = { ...article };
+        delete cleanObj.isCustom;
+        const snippet = JSON.stringify(cleanObj, null, 2) + ",";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(snippet).then(() => {
+            showToast("Đã sao chép mã JS — bạn có thể dán vào mảng DEFAULT_ARTICLES!");
+          });
+        }
+      });
+
+      // Global keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openSearchModal();
+        } else if (e.key === "Escape") {
+          if (document.getElementById("searchModal").classList.contains("open")) {
+            closeSearchModal();
+          } else if (document.getElementById("composerModal").classList.contains("open")) {
+            closeComposerModal();
+          } else if (state.activeArticleId) {
+            closeArticle(true);
+          }
+        }
+      });
+
+      // Browser Back/Forward hash navigation
+      window.addEventListener("hashchange", handleHashRoute);
+    }
+
+    function handleHashRoute() {
+      const hash = location.hash;
+      if (hash.startsWith("#bai-viet/")) {
+        const id = decodeURIComponent(hash.replace("#bai-viet/", ""));
+        if (id && state.activeArticleId !== id) {
+          openArticle(id, false);
+        }
+      } else if (state.activeArticleId) {
+        closeArticle(false);
+      }
+    }
+
+    function renderAll() {
+      renderStats();
+      renderFeatured();
+      renderCategoryPills();
+      renderArticles();
+      renderResources();
+    }
+
+    // Boot application
+    initTheme();
+    applyFontScale();
+    renderSiteConfig();
+    renderAll();
+    bindEvents();
+    handleHashRoute();
+  </script>
+</body>
+</html>
